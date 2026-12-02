@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import SectionHeader from "@/components/shared/SectionHeader";
 import Button from "@/components/ui/Button";
@@ -78,12 +79,13 @@ export default function ContactoPage() {
             </div>
 
             <div className="rounded-2xl overflow-hidden border border-brand-primary/10 aspect-[4/3] relative bg-brand-bg">
-              <div
-                className="absolute inset-0 bg-cover bg-center"
-                style={{
-                  backgroundImage:
-                    "url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=900&q=80')",
-                }}
+              <Image
+                src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=900&q=80"
+                alt="Mapa de la zona de cobertura"
+                priority
+                fill
+                sizes="(min-width: 1024px) 480px, 100vw"
+                className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-brand-primary/80 via-transparent to-transparent" />
               <div className="absolute bottom-5 left-5 right-5 text-white">

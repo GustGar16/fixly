@@ -2,14 +2,19 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
-import { navLinks, whatsappLink } from "@/lib/site";
+import { Menu, UserRound, X } from "lucide-react";
+import { navLinks } from "@/lib/site";
+import { useSessionUser } from "@/lib/api/client";
 import Button from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const user = useSessionUser();
+  const account = user
+    ? { href: "/account", label: "Mi cuenta" }
+    : { href: "/login", label: "Iniciar sesión" };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -48,9 +53,15 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden md:block">
-          <Button href={whatsappLink()} variant="primary">
-            Solicita tu servicio
+        <div className="hidden md:flex items-center gap-2">
+          <Link
+            href={account.href}
+            className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-brand-primary hover:bg-brand-primary/5"
+          >
+            <UserRound className="h-4 w-4" /> {account.label}
+          </Link>
+          <Button href="/book" variant="primary">
+            Agendar servicio
           </Button>
         </div>
 
@@ -78,12 +89,15 @@ export default function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <Button
-              href={whatsappLink()}
-              variant="primary"
-              className="mt-3 w-full"
+            <Link
+              href={account.href}
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-2 px-2 py-3 text-base font-medium text-brand-primary"
             >
-              Solicita tu servicio
+              <UserRound className="h-4 w-4" /> {account.label}
+            </Link>
+            <Button href="/book" variant="primary" className="mt-3 w-full">
+              Agendar servicio
             </Button>
           </nav>
         </div>

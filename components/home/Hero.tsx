@@ -1,9 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight, ShieldCheck, Sparkles, Clock } from "lucide-react";
 import Button from "@/components/ui/Button";
-import { site, whatsappLink } from "@/lib/site";
+import { site } from "@/lib/site";
 
 export default function Hero() {
   return (
@@ -33,10 +34,10 @@ export default function Hero() {
               equipo propio y especialistas de confianza.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
-              <Button href={whatsappLink()} variant="primary">
-                Solicita tu servicio <ArrowRight className="h-4 w-4" />
+              <Button href="/book?category=car" variant="primary">
+                Agenda tu lavado <ArrowRight className="h-4 w-4" />
               </Button>
-              <Button href="/servicios" variant="secondary">
+              <Button href="/services" variant="secondary">
                 Ver servicios
               </Button>
             </div>
@@ -64,17 +65,19 @@ export default function Hero() {
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="relative hidden lg:block"
+            className="relative mx-auto w-full max-w-xl lg:max-w-none"
           >
-            <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-soft">
-              <div
-                className="absolute inset-0 bg-cover bg-center"
-                style={{
-                  backgroundImage:
-                    "url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80')",
-                }}
+            <div className="relative aspect-[16/10] lg:aspect-[4/5] rounded-3xl overflow-hidden shadow-soft">
+              <Image
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"
+                alt="Casa moderna con jardín al atardecer"
+                fill
+                priority
+                sizes="(min-width: 1024px) 560px, (min-width: 640px) 576px, 100vw"
+                className="object-cover"
               />
-              <div className="absolute inset-0 bg-hero-gradient" />
+              {/* Oscurece solo la parte de abajo para que el texto se lea sin tapar la foto. */}
+              <div className="absolute inset-0 bg-gradient-to-t from-brand-primary/85 via-brand-primary/15 to-transparent" />
               <div className="absolute bottom-6 left-6 right-6 text-white">
                 <p className="text-xs uppercase tracking-[0.2em] opacity-80">
                   Servicio integral
@@ -85,7 +88,7 @@ export default function Hero() {
               </div>
             </div>
 
-            <div className="absolute -left-6 bottom-10 bg-white rounded-2xl shadow-card p-4 w-56 border border-brand-primary/5">
+            <div className="absolute -left-6 top-10 hidden lg:block bg-white rounded-2xl shadow-card p-4 w-56 border border-brand-primary/5">
               <div className="flex -space-x-2 mb-2">
                 {["A", "M", "J"].map((l) => (
                   <span

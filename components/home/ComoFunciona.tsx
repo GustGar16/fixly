@@ -8,9 +8,9 @@ const steps = [
   {
     icon: MessageCircle,
     number: "01",
-    title: "Contáctanos",
+    title: "Agenda o contáctanos",
     description:
-      "Por WhatsApp o teléfono. Cuéntanos qué necesitas y cuándo lo necesitas.",
+      "Agenda tu lavado en línea o escríbenos por WhatsApp para cualquier otro servicio.",
   },
   {
     icon: ClipboardCheck,

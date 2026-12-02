@@ -24,7 +24,7 @@ export default function Servicios() {
         </div>
 
         <div className="mt-12 flex justify-center">
-          <Button href="/servicios" variant="secondary">
+          <Button href="/services" variant="secondary">
             Ver todos los servicios <ArrowRight className="h-4 w-4" />
           </Button>
         </div>

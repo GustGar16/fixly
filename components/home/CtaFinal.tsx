@@ -25,19 +25,19 @@ export default function CtaFinal() {
               ¿Listo para resolver todo en un solo lugar?
             </h2>
             <p className="mt-5 text-base md:text-lg text-white/75 max-w-xl mx-auto">
-              Escríbenos por WhatsApp y te responderemos el mismo día. Sin
-              compromiso.
+              Agenda el lavado de tus autos en línea en un par de minutos. Para
+              otros servicios, escríbenos por WhatsApp.
             </p>
             <div className="mt-9 flex flex-col sm:flex-row gap-3 justify-center">
+              <Button
+                href="/book"
+                variant="secondary"
+                className="bg-white text-brand-primary border-white hover:bg-white/90"
+              >
+                Agendar servicio <ArrowRight className="h-4 w-4" />
+              </Button>
               <Button href={whatsappLink()} variant="whatsapp">
                 <MessageCircle className="h-4 w-4" /> Chatear por WhatsApp
-              </Button>
-              <Button
-                href="/contacto"
-                variant="secondary"
-                className="bg-white/5 border-white/20 text-white hover:bg-white/10 hover:border-white/40"
-              >
-                Llenar formulario <ArrowRight className="h-4 w-4" />
               </Button>
             </div>
           </div>

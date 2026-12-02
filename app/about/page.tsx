@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Phone, HardHat, ClipboardCheck, ShieldCheck, Clock, HeartHandshake } from "lucide-react";
 import SectionHeader from "@/components/shared/SectionHeader";
 import Button from "@/components/ui/Button";
@@ -92,13 +93,16 @@ export default function NosotrosPage() {
             </div>
           </div>
 
-          <div
-            className="aspect-[4/5] rounded-3xl bg-cover bg-center shadow-soft"
-            style={{
-              backgroundImage:
-                "url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=80')",
-            }}
-          />
+          <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-soft">
+            <Image
+              src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=80"
+              alt="Técnico de Fixly trabajando con cuidado"
+              priority
+              fill
+              sizes="(min-width: 1024px) 584px, 100vw"
+              className="object-cover"
+            />
+          </div>
         </div>
       </section>
 
