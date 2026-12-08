@@ -5,13 +5,18 @@ import ComoFunciona from "@/components/home/ComoFunciona";
 import Diferenciadores from "@/components/home/Diferenciadores";
 import Testimonios from "@/components/home/Testimonios";
 import CtaFinal from "@/components/home/CtaFinal";
+import { getSiteServices } from "@/lib/api/site";
 
-export default function Home() {
+// El catálogo se vuelve a pedir a la API cada minuto.
+export const revalidate = 60;
+
+export default async function Home() {
+  const services = await getSiteServices();
   return (
     <>
       <Hero />
       <QueEsFixly />
-      <Servicios />
+      <Servicios services={services} />
       <ComoFunciona />
       <Diferenciadores />
       <Testimonios />

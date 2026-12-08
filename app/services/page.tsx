@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
-import SectionHeader from "@/components/shared/SectionHeader";
-import ServiceCard from "@/components/ui/ServiceCard";
-import Button from "@/components/ui/Button";
-import {
-  serviciosPropios,
-  serviciosEspecialistas,
-} from "@/lib/services";
-import { whatsappLink } from "@/lib/site";
 import { MessageCircle } from "lucide-react";
+import SectionHeader from "@/components/shared/SectionHeader";
+import ServiceList from "@/components/services/ServiceList";
+import Button from "@/components/ui/Button";
+import { getSiteServices } from "@/lib/api/site";
+import { whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Servicios",
   description:
-    "Catálogo completo de servicios Fixly: mantenimiento residencial y automotriz con equipo propio y red de especialistas.",
+    "Servicios a domicilio que puedes agendar en línea con Fixly en Ciudad de México, con precios claros.",
 };
 
-export default function ServiciosPage() {
+// El catálogo se vuelve a pedir a la API cada minuto.
+export const revalidate = 60;
+
+export default async function ServiciosPage() {
+  const services = await getSiteServices();
   return (
     <>
       <section className="pt-14 md:pt-20 pb-10 bg-brand-bg">
@@ -23,66 +24,25 @@ export default function ServiciosPage() {
           <SectionHeader
             eyebrow="Catálogo"
             title="Servicios Fixly"
-            description="Un solo punto de contacto para el cuidado completo de tu hogar y tu auto."
+            description="Los servicios que puedes agendar hoy en línea. Vamos sumando más poco a poco."
           />
         </div>
       </section>
 
       <section className="section-padding bg-white pt-14 md:pt-20">
         <div className="container">
-          <div className="flex items-center justify-between flex-wrap gap-4 mb-10">
-            <div>
-              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-accent">
-                Equipo propio
-              </span>
-              <h2 className="mt-2 text-2xl md:text-3xl font-semibold">
-                Servicios propios
-              </h2>
-            </div>
-            <p className="text-sm text-brand-dark/60 max-w-md">
-              Los servicios que ejecutamos directamente con nuestro equipo de
-              confianza.
-            </p>
-          </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {serviciosPropios.map((service, i) => (
-              <ServiceCard key={service.slug} service={service} index={i} />
-            ))}
-          </div>
-        </div>
-      </section>
+          <ServiceList services={services} />
 
-      <section className="section-padding bg-brand-bg pt-14 md:pt-20">
-        <div className="container">
-          <div className="flex items-center justify-between flex-wrap gap-4 mb-10">
-            <div>
-              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-accent">
-                Red de confianza
-              </span>
-              <h2 className="mt-2 text-2xl md:text-3xl font-semibold">
-                Con especialistas de confianza
-              </h2>
+          {services && services.length > 0 && (
+            <div className="mt-14 text-center">
+              <p className="text-brand-dark/70 mb-5">
+                ¿Buscas otro servicio? Cuéntanos y te avisamos cuando lo tengamos.
+              </p>
+              <Button href={whatsappLink()} variant="secondary">
+                <MessageCircle className="h-4 w-4" /> Consulta por WhatsApp
+              </Button>
             </div>
-            <p className="text-sm text-brand-dark/60 max-w-md">
-              Profesionales verificados con los que trabajamos desde hace años.
-              Tú tratas con Fixly.
-            </p>
-          </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {serviciosEspecialistas.map((service, i) => (
-              <ServiceCard key={service.slug} service={service} index={i} />
-            ))}
-          </div>
-
-          <div className="mt-14 text-center">
-            <p className="text-brand-dark/70 mb-5">
-              ¿No encuentras el servicio que buscas? Cuéntanos, probablemente
-              podemos ayudarte.
-            </p>
-            <Button href={whatsappLink()} variant="primary">
-              <MessageCircle className="h-4 w-4" /> Consulta por WhatsApp
-            </Button>
-          </div>
+          )}
         </div>
       </section>
     </>

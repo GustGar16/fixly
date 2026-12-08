@@ -3,7 +3,6 @@
 import { useForm } from "react-hook-form";
 import { useState } from "react";
 import { CheckCircle2, Send } from "lucide-react";
-import { services } from "@/lib/services";
 import { whatsappLink } from "@/lib/site";
 
 type FormValues = {
@@ -14,7 +13,8 @@ type FormValues = {
   mensaje: string;
 };
 
-export default function ContactForm() {
+/** serviceNames: ramas activas de la base (las carga la página en el servidor). */
+export default function ContactForm({ serviceNames }: { serviceNames: string[] }) {
   const {
     register,
     handleSubmit,
@@ -130,9 +130,9 @@ ${data.mensaje}`;
             <option value="" disabled>
               Selecciona…
             </option>
-            {services.map((s) => (
-              <option key={s.slug} value={s.nombre}>
-                {s.nombre}
+            {serviceNames.map((name) => (
+              <option key={name} value={name}>
+                {name}
               </option>
             ))}
             <option value="Otro">Otro</option>

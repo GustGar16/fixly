@@ -8,7 +8,7 @@ import { site, whatsappLink } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Nosotros",
   description:
-    "Conoce la historia detrás de Fixly: un negocio familiar con más de 25 años cuidando hogares en Ciudad de México.",
+    "Conoce Fixly: una empresa de servicios a domicilio para tu hogar y tu auto en Ciudad de México.",
 };
 
 const equipo = [
@@ -22,7 +22,7 @@ const equipo = [
     icon: HardHat,
     role: "Ejecución",
     description:
-      "El equipo operativo que llega a tu casa. Disciplinados, limpios y con manos expertas.",
+      "Los profesionales que llegan a tu domicilio. Puntuales, limpios y con manos expertas.",
   },
   {
     icon: ClipboardCheck,
@@ -37,7 +37,7 @@ const valores = [
     icon: ShieldCheck,
     title: "Confianza",
     description:
-      "Las mismas caras desde hace años. Sabes quién entra a tu casa.",
+      "Profesionales verificados y un mismo estándar en cada visita.",
   },
   {
     icon: Clock,
@@ -59,8 +59,8 @@ export default function NosotrosPage() {
         <div className="container">
           <SectionHeader
             eyebrow="Nosotros"
-            title="Un negocio familiar con 25+ años de historia"
-            description="Construimos Fixly cliente por cliente, recomendación por recomendación. Así seguimos."
+            title="Servicios a domicilio con estándar de empresa"
+            description="Fixly reúne en un solo lugar los servicios para tu hogar y tu auto: agendas en línea, sabes cuánto pagas y das seguimiento a cada visita."
           />
         </div>
       </section>
@@ -69,26 +69,26 @@ export default function NosotrosPage() {
         <div className="container grid gap-12 lg:grid-cols-2 items-center">
           <div>
             <span className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-accent">
-              Historia
+              Quiénes somos
             </span>
             <h2 className="mt-3 text-3xl md:text-4xl font-semibold leading-tight">
-              Empezamos en casa. Seguimos cuidando hogares.
+              Un solo lugar para los servicios de tu casa.
             </h2>
             <div className="mt-6 space-y-4 text-base text-brand-dark/75 leading-relaxed">
               <p>
-                Lo que hoy es Fixly empezó hace más de dos décadas como un
-                servicio pequeño para unas cuantas familias de confianza en{" "}
-                {site.city}. El boca a boca hizo el resto.
+                Fixly es una empresa de servicios a domicilio en {site.city}.
+                Empezamos con el lavado de autos y vamos sumando, paso a paso,
+                más servicios para el hogar.
               </p>
               <p>
-                Con los años sumamos servicios, incorporamos un equipo estable
-                y creamos una red de especialistas verificados para lo que
-                requiere expertise técnica. Pero la manera de trabajar sigue
-                igual: con calma, criterio y la palabra dada.
+                Cada servicio lo hace un profesional verificado, con un estándar
+                de calidad definido y precios publicados. Tú agendas en línea,
+                nosotros confirmamos la hora y sigues todo desde tu cuenta.
               </p>
               <p>
-                Hoy atendemos a familias exigentes que valoran lo mismo que
-                nosotros: que las cosas se hagan bien, a tiempo y sin sorpresas.
+                Al terminar cada visita la calificas. Esas calificaciones nos dicen
+                qué mejorar para que las cosas se hagan bien, a tiempo y sin
+                sorpresas.
               </p>
             </div>
           </div>
@@ -96,7 +96,7 @@ export default function NosotrosPage() {
           <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-soft">
             <Image
               src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=80"
-              alt="Técnico de Fixly trabajando con cuidado"
+              alt="Profesional de Fixly trabajando con cuidado"
               priority
               fill
               sizes="(min-width: 1024px) 584px, 100vw"
@@ -109,7 +109,7 @@ export default function NosotrosPage() {
       <section className="section-padding bg-brand-bg">
         <div className="container">
           <SectionHeader
-            eyebrow="El equipo"
+            eyebrow="Cómo trabajamos"
             title="Tres roles, un mismo estándar"
           />
           <div className="mt-14 grid gap-5 md:grid-cols-3">

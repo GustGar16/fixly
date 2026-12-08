@@ -1,33 +1,30 @@
-"use client";
-
 import { ArrowRight } from "lucide-react";
 import SectionHeader from "@/components/shared/SectionHeader";
-import ServiceCard from "@/components/ui/ServiceCard";
+import ServiceList from "@/components/services/ServiceList";
 import Button from "@/components/ui/Button";
-import { services } from "@/lib/services";
+import type { SiteService } from "@/lib/api/types";
 
-export default function Servicios() {
-  const featured = services.slice(0, 6);
+export default function Servicios({ services }: { services: SiteService[] | null }) {
   return (
     <section id="servicios" className="section-padding bg-brand-bg">
       <div className="container">
         <SectionHeader
           eyebrow="Servicios"
-          title="Todo lo que tu hogar necesita"
-          description="Desde el lavado de tu auto hasta una reparación de plomería: un solo punto de contacto, resultados impecables."
+          title="Agenda en línea, en minutos"
+          description="Elige el servicio, la dirección y la hora que prefieras."
         />
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {featured.map((service, i) => (
-            <ServiceCard key={service.slug} service={service} index={i} />
-          ))}
+        <div className="mt-14">
+          <ServiceList services={services} />
         </div>
 
-        <div className="mt-12 flex justify-center">
-          <Button href="/services" variant="secondary">
-            Ver todos los servicios <ArrowRight className="h-4 w-4" />
-          </Button>
-        </div>
+        {services && services.length > 0 && (
+          <div className="mt-12 flex justify-center">
+            <Button href="/services" variant="secondary">
+              Ver todos los servicios <ArrowRight className="h-4 w-4" />
+            </Button>
+          </div>
+        )}
       </div>
     </section>
   );

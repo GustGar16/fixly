@@ -9,6 +9,13 @@
 /** URL de la API vista desde el servidor de Next.js (no se expone al navegador). */
 export const API_URL = process.env.FIXLY_API_URL ?? "http://localhost:8000";
 
+/**
+ * Token de servicio para las rutas /site/* de la API (mismo valor que SITE_API_TOKEN del
+ * backend). Solo existe en el servidor: sin el prefijo NEXT_PUBLIC_, Next.js no lo manda
+ * al navegador.
+ */
+export const SITE_TOKEN = process.env.FIXLY_SITE_TOKEN ?? "";
+
 export const ACCESS_COOKIE = "fixly_at";
 export const REFRESH_COOKIE = "fixly_rt";
 /** Cookie legible por la página, solo para la interfaz (nombre y rol). Sin tokens. */

@@ -7,19 +7,19 @@ import SectionHeader from "@/components/shared/SectionHeader";
 const testimonios = [
   {
     quote:
-      "Llevo tres años llamándolos para todo: jardín, pintura, incluso la mudanza. Nunca me han fallado.",
+      "Agendé el lavado de mis dos autos en un par de minutos y llegaron a la hora. Quedaron impecables.",
     name: "María Fernanda R.",
     role: "Lomas de Chapultepec",
   },
   {
     quote:
-      "Puntualidad impecable y trato profesional. Resolvieron una fuga complicada en una sola visita.",
+      "Me avisaron que podían llegar media hora después y me dejaron decidir. Ese detalle hace la diferencia.",
     name: "Arturo M.",
     role: "Polanco",
   },
   {
     quote:
-      "Lo que más valoro es la honestidad. Te dicen qué se puede y qué no, sin vueltas.",
+      "Precio claro desde el principio y un trabajo impecable. Sin vueltas.",
     name: "Claudia S.",
     role: "Bosques de las Lomas",
   },
@@ -31,7 +31,7 @@ export default function Testimonios() {
       <div className="container">
         <SectionHeader
           eyebrow="Testimonios"
-          title="Familias que confían en nosotros"
+          title="Clientes que confían en nosotros"
         />
 
         <div className="mt-14 grid gap-6 md:grid-cols-3">

@@ -1,32 +1,32 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Award, UsersRound, Network, Sparkles } from "lucide-react";
+import { BadgeCheck, ReceiptText, Clock, Star } from "lucide-react";
 
 const items = [
   {
-    icon: Award,
-    title: "25+ años de experiencia",
+    icon: BadgeCheck,
+    title: "Profesionales verificados",
     description:
-      "Un negocio familiar con raíces profundas y reputación construida cliente por cliente.",
+      "Cada profesional pasa por un proceso de revisión antes de atender su primer servicio.",
   },
   {
-    icon: UsersRound,
-    title: "Equipo propio",
+    icon: ReceiptText,
+    title: "Precios claros",
     description:
-      "Personas de confianza que trabajan con nosotros desde hace años, no subcontratistas.",
+      "Conoces el precio antes de agendar. Sin sorpresas.",
   },
   {
-    icon: Network,
-    title: "Red de especialistas",
+    icon: Clock,
+    title: "Puntualidad",
     description:
-      "Profesionales verificados para lo que requiere expertise técnica específica.",
+      "Confirmamos la hora de tu visita y, si tiene que cambiar, tú decides si la aceptas.",
   },
   {
-    icon: Sparkles,
-    title: "Atención premium",
+    icon: Star,
+    title: "Calidad que se mide",
     description:
-      "Tratamos tu hogar como lo trataríamos al nuestro: con cuidado y criterio.",
+      "Calificas cada servicio. Así cuidamos el mismo estándar en cada visita.",
   },
 ];
 

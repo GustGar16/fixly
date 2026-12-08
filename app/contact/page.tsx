@@ -4,6 +4,7 @@ import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import SectionHeader from "@/components/shared/SectionHeader";
 import Button from "@/components/ui/Button";
 import ContactForm from "@/components/contacto/ContactForm";
+import { getSiteServices } from "@/lib/api/site";
 import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -12,7 +13,11 @@ export const metadata: Metadata = {
     "Escríbenos por WhatsApp o llena el formulario y te respondemos el mismo día. Servicio en Ciudad de México.",
 };
 
-export default function ContactoPage() {
+// El catálogo se vuelve a pedir a la API cada minuto.
+export const revalidate = 60;
+
+export default async function ContactoPage() {
+  const services = await getSiteServices();
   return (
     <>
       <section className="pt-14 md:pt-20 pb-10 bg-brand-bg">
@@ -27,7 +32,7 @@ export default function ContactoPage() {
 
       <section className="section-padding bg-white pt-10 md:pt-14">
         <div className="container grid gap-12 lg:grid-cols-[1.1fr_0.9fr] items-start">
-          <ContactForm />
+          <ContactForm serviceNames={(services ?? []).map((s) => s.name)} />
 
           <aside className="space-y-6">
             <div className="rounded-2xl bg-brand-primary text-white p-8">

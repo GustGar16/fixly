@@ -112,6 +112,16 @@ export type Service = {
 
 export type ServiceRef = { id: string; name: string };
 
+/** Rama activa tal como la manda GET /site/services (solo desde el servidor de Next.js). */
+export type SiteService = {
+  slug: string;
+  name: string;
+  brand_name: string | null;
+  description: string | null;
+  requires_vehicle: boolean;
+  price_from: string | null;
+};
+
 export type VehicleRef = {
   id: string;
   display_name: string;

@@ -1,30 +1,30 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MessageCircle, ClipboardCheck, CheckCircle2 } from "lucide-react";
+import { CalendarCheck, ClipboardCheck, CheckCircle2 } from "lucide-react";
 import SectionHeader from "@/components/shared/SectionHeader";
 
 const steps = [
   {
-    icon: MessageCircle,
+    icon: CalendarCheck,
     number: "01",
-    title: "Agenda o contáctanos",
+    title: "Agenda en línea",
     description:
-      "Agenda tu lavado en línea o escríbenos por WhatsApp para cualquier otro servicio.",
+      "Elige el servicio, tu dirección y la hora que prefieras. Ves el precio antes de confirmar.",
   },
   {
     icon: ClipboardCheck,
     number: "02",
-    title: "Visita y cotización",
+    title: "Confirmamos tu visita",
     description:
-      "Coordinamos una visita sin costo para evaluar y darte una propuesta clara.",
+      "Te asignamos un profesional y confirmamos la hora. Si hay que moverla, tú decides si aceptas.",
   },
   {
     icon: CheckCircle2,
     number: "03",
-    title: "Solución integral",
+    title: "Servicio en tu domicilio",
     description:
-      "Ejecutamos el trabajo con equipo propio o especialistas de confianza.",
+      "El profesional llega y hace el trabajo. Al terminar, calificas el servicio.",
   },
 ];
 

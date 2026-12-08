@@ -1,16 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { Car, Check, MapPin, Plus, Sparkles, Trees, Wrench, type LucideIcon } from "lucide-react";
+import { Check, MapPin, Plus } from "lucide-react";
 import { useApi } from "@/lib/api/client";
 import type { Address, Category, Service, Vehicle } from "@/lib/api/types";
+import { categoryIcon } from "@/lib/categories";
 import { duration, money } from "@/lib/format";
 import AddressForm from "@/components/account/AddressForm";
 import VehicleForm from "@/components/account/VehicleForm";
 import { Alert, LoadingBlock } from "@/components/ui/form";
 import { cn } from "@/lib/utils";
-
-const CATEGORY_ICONS: Record<string, LucideIcon> = { car: Car, clean: Sparkles, garden: Trees };
 
 const CATEGORY_COPY: Record<string, string> = {
   car: "Lavado de autos a domicilio, básico o premium.",
@@ -45,7 +44,7 @@ export function CategoryStep({
       />
       <div className="grid gap-4 sm:grid-cols-2">
         {categories.map((category) => {
-          const Icon = CATEGORY_ICONS[category.slug] ?? Wrench;
+          const Icon = categoryIcon(category.slug);
           const active = selected.includes(category.slug);
           return (
             <button

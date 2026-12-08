@@ -12,9 +12,8 @@ export default function Footer() {
             Fixly
           </span>
           <p className="mt-3 text-sm text-white/75 leading-relaxed max-w-sm">
-            Servicios integrales de mantenimiento residencial y automotriz en{" "}
-            {site.city}. Más de {site.yearsOfExperience} años resolviendo lo que
-            más valoras.
+            Servicios a domicilio para tu hogar y tu auto en {site.city}.
+            Agenda en línea en minutos.
           </p>
           <div className="flex items-center gap-3 mt-5">
             <a

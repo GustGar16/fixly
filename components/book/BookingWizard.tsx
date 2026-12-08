@@ -37,7 +37,7 @@ export default function BookingWizard({ initialCategory }: { initialCategory?: s
   const [address, setAddress] = useState<Address | null>(null);
   const [cars, setCars] = useState<CarSelection>({});
 
-  // Si llega con ?category=car (p. ej. desde la página de inicio), ese servicio ya viene elegido.
+  // Si llega con ?category=car (p. ej. desde el sitio), esa rama ya viene elegida.
   useEffect(() => {
     if (!categories.data || selected.length) return;
     const preset = categories.data.find((c) => c.slug === initialCategory && c.is_active);

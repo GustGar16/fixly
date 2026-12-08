@@ -24,18 +24,18 @@ export const metadata: Metadata = {
     template: "%s | Fixly",
   },
   description:
-    "Más de 25 años de experiencia en mantenimiento residencial y automotriz en Ciudad de México. Lavado automotriz, jardinería, pintura, plomería y más.",
+    "Servicios a domicilio en Ciudad de México con profesionales verificados. Agenda en línea el lavado de tu auto.",
   keywords: [
     "mantenimiento residencial",
     "servicios para el hogar",
-    "jardinería CDMX",
+    "lavado de autos CDMX",
     "lavado automotriz a domicilio",
     "Fixly",
   ],
   openGraph: {
     title: "Fixly — Todo lo que tu hogar necesita, en un solo lugar",
     description:
-      "Servicios integrales de mantenimiento residencial y automotriz. Confianza, comodidad y profesionalismo.",
+      "Servicios a domicilio para tu hogar y tu auto. Agenda en línea con profesionales verificados.",
     type: "website",
     locale: "es_MX",
   },

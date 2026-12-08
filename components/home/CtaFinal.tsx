@@ -25,8 +25,8 @@ export default function CtaFinal() {
               ¿Listo para resolver todo en un solo lugar?
             </h2>
             <p className="mt-5 text-base md:text-lg text-white/75 max-w-xl mx-auto">
-              Agenda el lavado de tus autos en línea en un par de minutos. Para
-              otros servicios, escríbenos por WhatsApp.
+              Agenda en línea en un par de minutos. ¿Tienes dudas? Escríbenos
+              por WhatsApp.
             </p>
             <div className="mt-9 flex flex-col sm:flex-row gap-3 justify-center">
               <Button
@@ -34,7 +34,7 @@ export default function CtaFinal() {
                 variant="secondary"
                 className="bg-white text-brand-primary border-white hover:bg-white/90"
               >
-                Agendar servicio <ArrowRight className="h-4 w-4" />
+                Solicitar servicio <ArrowRight className="h-4 w-4" />
               </Button>
               <Button href={whatsappLink()} variant="whatsapp">
                 <MessageCircle className="h-4 w-4" /> Chatear por WhatsApp

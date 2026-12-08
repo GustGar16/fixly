@@ -21,17 +21,13 @@ export default function Hero() {
             transition={{ duration: 0.6 }}
             className="text-center lg:text-left"
           >
-            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-brand-primary/10 text-xs font-medium text-brand-primary shadow-sm">
-              <Sparkles className="h-3.5 w-3.5" />
-              {site.yearsOfExperience}+ años de experiencia
-            </span>
-            <h1 className="mt-5 text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.08] text-balance">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.08] text-balance">
               Todo lo que tu hogar necesita,{" "}
               <span className="text-brand-accent">en un solo lugar.</span>
             </h1>
             <p className="mt-5 text-base md:text-lg text-brand-dark/70 max-w-xl lg:max-w-none leading-relaxed">
-              {site.subtagline} Mantenimiento residencial y automotriz con
-              equipo propio y especialistas de confianza.
+              {site.subtagline} Hoy empezamos con el lavado de tu auto a
+              domicilio; pronto, más servicios para tu hogar.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
               <Button href="/book?category=car" variant="primary">
@@ -44,7 +40,7 @@ export default function Hero() {
 
             <ul className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-xl mx-auto lg:mx-0">
               {[
-                { icon: ShieldCheck, text: "Equipo de confianza" },
+                { icon: ShieldCheck, text: "Profesionales verificados" },
                 { icon: Clock, text: "Puntualidad garantizada" },
                 { icon: Sparkles, text: "Resultado impecable" },
               ].map((item) => (
@@ -103,7 +99,7 @@ export default function Hero() {
                 Clientes satisfechos
               </p>
               <p className="text-xs text-brand-dark/60">
-                25+ años de servicio continuo
+                Cada servicio se califica al terminar
               </p>
             </div>
           </motion.div>

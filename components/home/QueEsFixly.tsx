@@ -8,19 +8,19 @@ const pillars = [
     icon: HeartHandshake,
     title: "Confianza",
     description:
-      "Un equipo que entra a tu casa con la misma seriedad con la que tú la cuidas.",
+      "Profesionales verificados que entran a tu casa con la misma seriedad con la que tú la cuidas.",
   },
   {
     icon: HomeIcon,
     title: "Comodidad",
     description:
-      "Una sola llamada para resolver todo. Tú descansas, nosotros coordinamos.",
+      "Agendas en minutos desde tu celular. Tú descansas, nosotros coordinamos.",
   },
   {
     icon: Users,
     title: "Solución integral",
     description:
-      "Equipo propio para lo esencial y especialistas de confianza para lo técnico.",
+      "Agenda, seguimiento y calificación de cada servicio en un solo lugar.",
   },
 ];
 
@@ -42,9 +42,9 @@ export default function QueEsFixly() {
               Un solo contacto para el cuidado de tu hogar y tu auto.
             </h2>
             <p className="mt-5 text-base md:text-lg text-brand-dark/70 leading-relaxed">
-              Fixly nace de un negocio familiar con más de dos décadas atendiendo
-              a familias de Ciudad de México. Hoy seguimos siendo el mismo equipo
-              de siempre, con la misma obsesión por hacerlo bien a la primera.
+              Fixly es una empresa de servicios a domicilio en Ciudad de México.
+              Agendas en línea, te confirmamos la hora y un profesional verificado
+              llega a resolverlo, con precios claros desde el principio.
             </p>
           </motion.div>
 

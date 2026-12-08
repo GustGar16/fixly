@@ -58,9 +58,13 @@ export default function Button(props: LinkProps | ButtonProps) {
         </a>
       );
     }
+    // Pasa el resto de las props (aria-label, prefetch, etc.) a la liga.
+    const { variant: _v, className: _c, children, href, ...linkRest } = props as LinkProps;
+    void _v;
+    void _c;
     return (
-      <Link href={props.href} className={classes}>
-        {props.children}
+      <Link href={href} className={classes} {...linkRest}>
+        {children}
       </Link>
     );
   }
