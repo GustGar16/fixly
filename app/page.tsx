@@ -1,26 +1,28 @@
 import Hero from "@/components/home/Hero";
-import QueEsFixly from "@/components/home/QueEsFixly";
+import Manifiesto from "@/components/home/Manifiesto";
 import Servicios from "@/components/home/Servicios";
-import ComoFunciona from "@/components/home/ComoFunciona";
-import Diferenciadores from "@/components/home/Diferenciadores";
-import Testimonios from "@/components/home/Testimonios";
-import CtaFinal from "@/components/home/CtaFinal";
+import Nosotros from "@/components/home/Nosotros";
+import ComoTrabajamos from "@/components/home/ComoTrabajamos";
+import CtaWhatsApp from "@/components/home/CtaWhatsApp";
 import { getSiteServices } from "@/lib/api/site";
+import { buildCatalog } from "@/lib/catalog";
 
 // El catálogo se vuelve a pedir a la API cada minuto.
 export const revalidate = 60;
 
-export default async function Home() {
-  const services = await getSiteServices();
+/** El sitio es una sola página por ahora; el menú baja a #servicios y #nosotros. */
+export default async function HomePage() {
+  const catalog = buildCatalog(await getSiteServices());
   return (
     <>
       <Hero />
-      <QueEsFixly />
-      <Servicios services={services} />
-      <ComoFunciona />
-      <Diferenciadores />
-      <Testimonios />
-      <CtaFinal />
+      <Manifiesto />
+      <Servicios items={catalog} />
+      <Nosotros />
+      <ComoTrabajamos className="bg-zelanto-mist" />
+      {/* Testimonios: solo cuando haya reales (regla del proyecto). */}
+      <div className="h-20 md:h-28" />
+      <CtaWhatsApp />
     </>
   );
 }

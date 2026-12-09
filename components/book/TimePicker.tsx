@@ -59,7 +59,7 @@ export default function TimePicker({
   }, [rules, durationMin, value, onChange]);
 
   if (!days.length) {
-    return <p className="text-sm text-brand-dark/70">No hay horarios disponibles por ahora.</p>;
+    return <p className="text-sm text-zelanto-ink/70">No hay horarios disponibles por ahora.</p>;
   }
 
   return (
@@ -88,15 +88,15 @@ export default function TimePicker({
               className={cn(
                 "flex min-w-[4.25rem] shrink-0 snap-start flex-col items-center rounded-xl border px-3 py-2 transition-colors",
                 active
-                  ? "border-brand-primary bg-brand-primary text-white"
-                  : "border-brand-primary/15 bg-white hover:border-brand-primary/40",
+                  ? "border-zelanto-navy bg-zelanto-navy text-white"
+                  : "border-zelanto-navy/15 bg-white hover:border-zelanto-navy/40",
               )}
             >
-              <span className={cn("text-[11px] uppercase tracking-wider", active ? "text-white/80" : "text-brand-dark/55")}>
+              <span className={cn("text-[11px] uppercase tracking-wider", active ? "text-white/80" : "text-zelanto-ink/55")}>
                 {day.weekday}
               </span>
               <span className="text-lg font-semibold leading-tight">{day.day}</span>
-              <span className={cn("text-[11px]", active ? "text-white/80" : "text-brand-dark/55")}>{day.month}</span>
+              <span className={cn("text-[11px]", active ? "text-white/80" : "text-zelanto-ink/55")}>{day.month}</span>
             </button>
           );
         })}
@@ -116,8 +116,8 @@ export default function TimePicker({
               className={cn(
                 "rounded-lg border px-2 py-2 text-sm font-medium transition-colors",
                 active
-                  ? "border-brand-primary bg-brand-primary text-white"
-                  : "border-brand-primary/15 bg-white hover:border-brand-primary/40",
+                  ? "border-zelanto-navy bg-zelanto-navy text-white"
+                  : "border-zelanto-navy/15 bg-white hover:border-zelanto-navy/40",
               )}
             >
               {time}
@@ -126,7 +126,7 @@ export default function TimePicker({
         })}
       </div>
       {value?.time && (
-        <p className="text-sm text-brand-dark/70">
+        <p className="text-sm text-zelanto-ink/70">
           De {value.time} a {endTime(value.time, durationMin)} aproximadamente.
         </p>
       )}
@@ -150,7 +150,7 @@ function ArrowButton({
       onClick={onClick}
       disabled={disabled}
       aria-label={direction === "left" ? "Ver días anteriores" : "Ver más días"}
-      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-brand-primary/15 bg-white text-brand-primary shadow-sm transition hover:border-brand-primary/40 disabled:cursor-default disabled:opacity-30 disabled:shadow-none"
+      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-zelanto-navy/15 bg-white text-zelanto-navy shadow-sm transition hover:border-zelanto-navy/40 disabled:cursor-default disabled:opacity-30 disabled:shadow-none"
     >
       <Icon className="h-5 w-5" />
     </button>

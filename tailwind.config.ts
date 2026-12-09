@@ -8,17 +8,24 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      // Colores de Zelanto (ver CLAUDE.md). El dorado y el azul claro nunca van en texto
+      // pequeño sobre blanco; los botones azul claro llevan texto azul marino.
       colors: {
-        brand: {
-          primary: "#1F3A5F",
-          accent: "#4DA3FF",
-          dark: "#2B2B2B",
-          bg: "#F8F9FB",
+        zelanto: {
+          navy: "#1F3A5F",
+          blue: "#4DA3FF",
+          gold: "#B8924A",
+          ink: "#2B2B2B", // gris de texto de cuerpo
+          mist: "#F5F7FA", // fondo suave para separar secciones
         },
       },
       fontFamily: {
-        display: ["var(--font-display)", "serif"],
+        // Manrope (la del logotipo) para todo el sitio.
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+      },
+      transitionTimingFunction: {
+        // Curva suave y precisa para las microinteracciones.
+        calm: "cubic-bezier(0.22, 1, 0.36, 1)",
       },
       container: {
         center: true,
@@ -38,10 +45,6 @@ const config: Config = {
       boxShadow: {
         soft: "0 10px 30px -12px rgba(31, 58, 95, 0.15)",
         card: "0 8px 24px -10px rgba(31, 58, 95, 0.18)",
-      },
-      backgroundImage: {
-        "hero-gradient":
-          "linear-gradient(135deg, rgba(31,58,95,0.92) 0%, rgba(31,58,95,0.78) 60%, rgba(77,163,255,0.55) 100%)",
       },
     },
   },

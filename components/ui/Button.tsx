@@ -2,20 +2,25 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import type { ComponentProps, ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "ghost" | "whatsapp";
+type Variant = "primary" | "dark" | "secondary" | "light" | "ghost" | "whatsapp";
 
 const baseStyles =
-  "inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none";
+  "group inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors duration-300 ease-calm focus:outline-none focus-visible:ring-2 focus-visible:ring-zelanto-blue focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none";
 
 const sizeStyles = "px-6 py-3 text-sm md:text-base";
 
+/*
+ * primary: azul claro con texto azul marino (regla de marca para botones).
+ * dark: azul marino con texto blanco. light: contorno blanco sobre fondo oscuro.
+ */
 const variantStyles: Record<Variant, string> = {
-  primary:
-    "bg-brand-primary text-white hover:bg-brand-primary/90 shadow-soft hover:-translate-y-0.5",
+  primary: "bg-zelanto-blue text-zelanto-navy hover:bg-[#71b6ff]",
+  dark: "bg-zelanto-navy text-white hover:bg-[#28486f]",
   secondary:
-    "bg-white text-brand-primary border border-brand-primary/15 hover:border-brand-primary/40 hover:bg-brand-bg",
-  ghost: "bg-transparent text-brand-primary hover:bg-brand-primary/5",
-  whatsapp: "bg-[#25D366] text-white hover:bg-[#1ebe57] shadow-soft",
+    "bg-white text-zelanto-navy border border-zelanto-navy/15 hover:border-zelanto-navy/40 hover:bg-zelanto-mist",
+  light: "border border-white/50 text-white hover:bg-white hover:text-zelanto-navy focus-visible:ring-offset-zelanto-navy",
+  ghost: "bg-transparent text-zelanto-navy hover:bg-zelanto-navy/5",
+  whatsapp: "bg-[#25D366] text-white hover:bg-[#1ebe57]",
 };
 
 type BaseProps = {
@@ -53,6 +58,7 @@ export default function Button(props: LinkProps | ButtonProps) {
           className={classes}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label={(props as LinkProps)["aria-label"]}
         >
           {props.children}
         </a>

@@ -4,15 +4,16 @@
  * Flujo para agendar una visita:
  *   1. Servicio: qué ramas quiere (hoy solo autos; las demás aparecen como "Próximamente").
  *   2. Dirección: elige una o registra la primera.
- *   3. Un paso por cada rama elegida. Autos: elige o registra vehículos y el paquete de cada uno.
- *   4. Confirmar: resumen, hora de inicio, cupón y forma de pago.
+ *   3. Un paso por cada rama con precio. Autos: elige o registra vehículos y el paquete de cada uno.
+ *      Las ramas de cotización (Zelanto Garden) no tienen este paso: solo piden dirección y hora.
+ *   4. Confirmar: resumen, hora de inicio y, si hay algo con precio, cupón y forma de pago.
  * Cuando haya más ramas en línea, cada una agrega su paso sin cambiar los demás.
  */
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { useApi } from "@/lib/api/client";
-import type { Address, Booking, Category, SchedulingRules } from "@/lib/api/types";
+import type { Address, Booking, Category, SchedulingRules, Service } from "@/lib/api/types";
 import {
   AddressStep,
   CarItemsStep,
@@ -31,6 +32,7 @@ export default function BookingWizard({ initialCategory }: { initialCategory?: s
   const router = useRouter();
   const categories = useApi<Category[]>("/services/categories");
   const rules = useApi<SchedulingRules>("/meta/scheduling");
+  const services = useApi<Service[]>("/services");
 
   const [selected, setSelected] = useState<string[]>([]);
   const [stepIndex, setStepIndex] = useState(0);
@@ -47,18 +49,35 @@ export default function BookingWizard({ initialCategory }: { initialCategory?: s
     }
   }, [categories.data, initialCategory, selected.length]);
 
+  // Ramas de cotización: la visita es el único servicio de la rama y no tienen paso propio.
+  const quoteBranches = useMemo(
+    () => new Set((categories.data ?? []).filter((c) => c.booking_mode === "QUOTE_VISIT").map((c) => c.slug)),
+    [categories.data],
+  );
+  const quoteItems = useMemo(
+    () =>
+      selected
+        .filter((slug) => quoteBranches.has(slug))
+        .map((slug) => services.data?.find((s) => s.category_slug === slug))
+        .filter((s): s is Service => Boolean(s))
+        .map((s) => ({ service_id: s.id })),
+    [selected, services.data, quoteBranches],
+  );
+
   const steps: Step[] = useMemo(() => {
-    const byCategory = selected.map((slug) => {
-      const category = categories.data?.find((c) => c.slug === slug);
-      return { key: `items:${slug}`, label: slug === "car" ? "Autos" : category?.brand_name ?? slug };
-    });
+    const byCategory = selected
+      .filter((slug) => !quoteBranches.has(slug))
+      .map((slug) => {
+        const category = categories.data?.find((c) => c.slug === slug);
+        return { key: `items:${slug}`, label: slug === "car" ? "Autos" : category?.brand_name ?? slug };
+      });
     return [
       { key: "category", label: "Servicio" },
       { key: "address", label: "Dirección" },
       ...byCategory,
       { key: "confirm", label: "Confirmar" },
     ];
-  }, [selected, categories.data]);
+  }, [selected, categories.data, quoteBranches]);
 
   const current = steps[Math.min(stepIndex, steps.length - 1)];
 
@@ -78,9 +97,13 @@ export default function BookingWizard({ initialCategory }: { initialCategory?: s
     router.push(`/account/bookings/${booking.id}?created=1`);
   };
 
-  if (categories.loading || rules.loading) return <LoadingBlock />;
-  if (categories.error || rules.error || !rules.data) {
-    return <Alert tone="error">{(categories.error ?? rules.error)?.message ?? "No se pudo cargar"}</Alert>;
+  if (categories.loading || rules.loading || services.loading) return <LoadingBlock />;
+  if (categories.error || rules.error || services.error || !rules.data) {
+    return (
+      <Alert tone="error">
+        {(categories.error ?? rules.error ?? services.error)?.message ?? "No se pudo cargar"}
+      </Alert>
+    );
   }
 
   return (
@@ -97,22 +120,22 @@ export default function BookingWizard({ initialCategory }: { initialCategory?: s
                 onClick={() => goTo(index)}
                 className={cn(
                   "flex items-center gap-2 rounded-full py-1 pl-1 pr-3 transition-colors",
-                  active && "bg-brand-primary text-white",
-                  done && "text-brand-primary hover:bg-brand-primary/5",
-                  !active && !done && "text-brand-dark/45",
+                  active && "bg-zelanto-navy text-white",
+                  done && "text-zelanto-navy hover:bg-zelanto-navy/5",
+                  !active && !done && "text-zelanto-ink/45",
                 )}
               >
                 <span
                   className={cn(
                     "flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold",
-                    active ? "bg-white text-brand-primary" : done ? "bg-brand-primary text-white" : "bg-brand-primary/10",
+                    active ? "bg-white text-zelanto-navy" : done ? "bg-zelanto-navy text-white" : "bg-zelanto-navy/10",
                   )}
                 >
                   {done ? <Check className="h-3.5 w-3.5" /> : index + 1}
                 </span>
                 {step.label}
               </button>
-              {index < steps.length - 1 && <span className="h-px w-4 bg-brand-primary/20" aria-hidden />}
+              {index < steps.length - 1 && <span className="h-px w-4 bg-zelanto-navy/20" aria-hidden />}
             </li>
           );
         })}
@@ -135,10 +158,16 @@ export default function BookingWizard({ initialCategory }: { initialCategory?: s
         <ComingSoonStep category={categories.data?.find((c) => `items:${c.slug}` === current.key)} />
       )}
       {current.key === "confirm" && address && (
-        <ConfirmStep address={address} cars={cars} rules={rules.data} onBooked={onBooked} />
+        <ConfirmStep
+          address={address}
+          cars={cars}
+          quoteItems={quoteItems}
+          rules={rules.data}
+          onBooked={onBooked}
+        />
       )}
 
-      <div className="mt-10 flex items-center justify-between gap-3 border-t border-brand-primary/10 pt-6">
+      <div className="mt-10 flex items-center justify-between gap-3 border-t border-zelanto-navy/10 pt-6">
         {stepIndex > 0 ? (
           <Button type="button" variant="ghost" onClick={() => goTo(stepIndex - 1)}>
             <ArrowLeft className="h-4 w-4" /> Atrás

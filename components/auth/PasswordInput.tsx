@@ -14,7 +14,7 @@ const PasswordInput = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInput
           type="button"
           onClick={() => setVisible((v) => !v)}
           aria-label={visible ? "Ocultar contraseña" : "Mostrar contraseña"}
-          className="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-brand-dark/50 hover:text-brand-primary"
+          className="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-zelanto-ink/50 hover:text-zelanto-navy"
         >
           {visible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
         </button>

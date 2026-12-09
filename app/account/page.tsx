@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CalendarPlus, ChevronRight } from "lucide-react";
 import { useApi } from "@/lib/api/client";
 import type { Booking } from "@/lib/api/types";
+import { isQuoteOnly } from "@/lib/booking";
 import { ACTIVE_STATUSES, dateTime, money } from "@/lib/format";
 import BookingStatusBadge from "@/components/account/BookingStatusBadge";
 import { Alert, LoadingBlock } from "@/components/ui/form";
@@ -18,18 +19,18 @@ function BookingRow({ booking }: { booking: Booking }) {
   return (
     <Link
       href={`/account/bookings/${booking.id}`}
-      className="flex items-center gap-4 rounded-2xl border border-brand-primary/10 bg-white p-4 md:p-5 shadow-card transition-shadow hover:shadow-soft"
+      className="flex items-center gap-4 rounded-2xl border border-zelanto-navy/10 bg-white p-4 md:p-5 shadow-card transition-shadow hover:shadow-soft"
     >
       <div className="flex-1 min-w-0">
         <div className="flex flex-wrap items-center gap-2">
-          <p className="font-semibold text-brand-primary first-letter:uppercase">{dateTime(when(booking))}</p>
+          <p className="font-semibold text-zelanto-navy first-letter:uppercase">{dateTime(when(booking))}</p>
           <BookingStatusBadge status={booking.status} />
         </div>
-        <p className="mt-1 truncate text-sm text-brand-dark/70">{vehicles}</p>
-        <p className="text-sm text-brand-dark/55">{booking.address.alias ?? booking.address.one_line}</p>
+        <p className="mt-1 truncate text-sm text-zelanto-ink/70">{vehicles}</p>
+        <p className="text-sm text-zelanto-ink/55">{booking.address.alias ?? booking.address.one_line}</p>
       </div>
-      <span className="font-semibold">{money(booking.net_price)}</span>
-      <ChevronRight className="h-5 w-5 text-brand-dark/40" />
+      <span className="font-semibold">{isQuoteOnly(booking) ? "Por cotizar" : money(booking.net_price)}</span>
+      <ChevronRight className="h-5 w-5 text-zelanto-ink/40" />
     </Link>
   );
 }
@@ -49,10 +50,10 @@ export default function MyBookingsPage() {
 
   if (!bookings.length) {
     return (
-      <div className="rounded-2xl border border-dashed border-brand-primary/20 bg-white p-10 text-center">
-        <CalendarPlus className="mx-auto h-10 w-10 text-brand-accent" strokeWidth={1.5} />
+      <div className="rounded-2xl border border-dashed border-zelanto-navy/20 bg-white p-10 text-center">
+        <CalendarPlus className="mx-auto h-10 w-10 text-zelanto-blue" strokeWidth={1.5} />
         <h2 className="mt-4 text-2xl font-semibold">Aún no tienes visitas</h2>
-        <p className="mt-2 text-brand-dark/70">Agenda tu primer lavado en un par de minutos.</p>
+        <p className="mt-2 text-zelanto-ink/70">Agenda tu primer lavado en un par de minutos.</p>
         <Button href="/book" className="mt-6">
           Agendar servicio
         </Button>
@@ -78,7 +79,7 @@ export default function MyBookingsPage() {
             ))}
           </div>
         ) : (
-          <p className="text-sm text-brand-dark/60">No tienes visitas próximas.</p>
+          <p className="text-sm text-zelanto-ink/60">No tienes visitas próximas.</p>
         )}
       </section>
       {history.length > 0 && (

@@ -1,30 +1,19 @@
-import { ArrowRight } from "lucide-react";
 import SectionHeader from "@/components/shared/SectionHeader";
 import ServiceList from "@/components/services/ServiceList";
-import Button from "@/components/ui/Button";
-import type { SiteService } from "@/lib/api/types";
+import type { CatalogItem } from "@/lib/catalog";
 
-export default function Servicios({ services }: { services: SiteService[] | null }) {
+export default function Servicios({ items }: { items: CatalogItem[] | null }) {
   return (
-    <section id="servicios" className="section-padding bg-brand-bg">
-      <div className="container">
+    <section id="servicios" className="section-padding scroll-mt-24 bg-zelanto-mist">
+      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
         <SectionHeader
           eyebrow="Servicios"
-          title="Agenda en línea, en minutos"
-          description="Elige el servicio, la dirección y la hora que prefieras."
+          title="Lo que puedes agendar hoy"
+          description="Elige el servicio, la dirección y la hora que prefieras. Cuando un trabajo no tiene precio fijo, agendas una visita sin costo y te cotizamos en sitio."
         />
-
-        <div className="mt-14">
-          <ServiceList services={services} />
+        <div className="mt-14 md:mt-16">
+          <ServiceList items={items} />
         </div>
-
-        {services && services.length > 0 && (
-          <div className="mt-12 flex justify-center">
-            <Button href="/services" variant="secondary">
-              Ver todos los servicios <ArrowRight className="h-4 w-4" />
-            </Button>
-          </div>
-        )}
       </div>
     </section>
   );

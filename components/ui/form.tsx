@@ -3,7 +3,7 @@ import { AlertCircle, CheckCircle2, Info, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const inputClass =
-  "w-full rounded-xl border border-brand-primary/15 bg-white px-4 py-3 text-sm text-brand-dark placeholder:text-brand-dark/40 focus:outline-none focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 transition-colors disabled:bg-brand-bg disabled:text-brand-dark/50";
+  "w-full rounded-xl border border-zelanto-navy/15 bg-white px-4 py-3 text-sm text-zelanto-ink placeholder:text-zelanto-ink/40 focus:outline-none focus:border-zelanto-blue focus:ring-2 focus:ring-zelanto-blue/20 transition-colors disabled:bg-zelanto-mist disabled:text-zelanto-ink/50";
 
 type FieldProps = {
   label: string;
@@ -18,15 +18,15 @@ type FieldProps = {
 export function Field({ label, htmlFor, error, hint, optional, className, children }: FieldProps) {
   return (
     <div className={className}>
-      <label htmlFor={htmlFor} className="block text-sm font-medium mb-2 text-brand-dark">
+      <label htmlFor={htmlFor} className="block text-sm font-medium mb-2 text-zelanto-ink">
         {label}
-        {optional && <span className="ml-1 font-normal text-brand-dark/50">(opcional)</span>}
+        {optional && <span className="ml-1 font-normal text-zelanto-ink/50">(opcional)</span>}
       </label>
       {children}
       {error ? (
         <p className="mt-1.5 text-xs text-red-600">{error}</p>
       ) : (
-        hint && <p className="mt-1.5 text-xs text-brand-dark/55">{hint}</p>
+        hint && <p className="mt-1.5 text-xs text-zelanto-ink/55">{hint}</p>
       )}
     </div>
   );
@@ -36,7 +36,7 @@ type AlertTone = "error" | "info" | "success" | "warning";
 
 const alertStyles: Record<AlertTone, string> = {
   error: "bg-red-50 border-red-200 text-red-800",
-  info: "bg-brand-accent/10 border-brand-accent/30 text-brand-primary",
+  info: "bg-zelanto-blue/10 border-zelanto-blue/30 text-zelanto-navy",
   success: "bg-emerald-50 border-emerald-200 text-emerald-800",
   warning: "bg-amber-50 border-amber-200 text-amber-900",
 };
@@ -67,12 +67,12 @@ export function Alert({
 }
 
 export function Spinner({ className }: { className?: string }) {
-  return <Loader2 className={cn("h-5 w-5 animate-spin text-brand-primary", className)} aria-label="Cargando" />;
+  return <Loader2 className={cn("h-5 w-5 animate-spin text-zelanto-navy", className)} aria-label="Cargando" />;
 }
 
 export function LoadingBlock({ label = "Cargando…" }: { label?: string }) {
   return (
-    <div className="flex items-center justify-center gap-3 py-16 text-sm text-brand-dark/60">
+    <div className="flex items-center justify-center gap-3 py-16 text-sm text-zelanto-ink/60">
       <Spinner /> {label}
     </div>
   );
@@ -80,7 +80,7 @@ export function LoadingBlock({ label = "Cargando…" }: { label?: string }) {
 
 export function Card({ className, children }: { className?: string; children: ReactNode }) {
   return (
-    <div className={cn("rounded-2xl border border-brand-primary/10 bg-white p-5 md:p-6 shadow-card", className)}>
+    <div className={cn("rounded-2xl border border-zelanto-navy/10 bg-white p-5 md:p-6 shadow-card", className)}>
       {children}
     </div>
   );

@@ -80,6 +80,9 @@ export type Address = {
   created_at: string;
 };
 
+/** PRICED: se eligen servicios con precio (Zelanto Car). QUOTE_VISIT: se agenda una visita para cotizar. */
+export type BookingMode = "PRICED" | "QUOTE_VISIT";
+
 export type Category = {
   id: string;
   name: string;
@@ -88,9 +91,11 @@ export type Category = {
   description: string | null;
   is_active: boolean;
   requires_vehicle: boolean;
+  booking_mode: BookingMode;
+  quote_visit_duration_min: number | null;
 };
 
-export type CategoryRef = Pick<Category, "id" | "name" | "brand_name">;
+export type CategoryRef = Pick<Category, "id" | "name" | "brand_name" | "booking_mode">;
 
 export type Price = {
   id: string;
@@ -119,6 +124,8 @@ export type SiteService = {
   brand_name: string | null;
   description: string | null;
   requires_vehicle: boolean;
+  /** QUOTE_VISIT: sin precio en línea; "Solicitar servicio" agenda una visita para cotizar. */
+  booking_mode: BookingMode;
   price_from: string | null;
 };
 
@@ -132,8 +139,9 @@ export type VehicleRef = {
 export type QuoteItem = {
   category: CategoryRef;
   service: ServiceRef;
-  vehicle: VehicleRef;
-  size_class: SizeClass;
+  /** null en una visita de cotización. */
+  vehicle: VehicleRef | null;
+  size_class: SizeClass | null;
   gross_price: string;
   duration_min: number;
 };

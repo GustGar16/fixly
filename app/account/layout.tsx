@@ -22,7 +22,7 @@ export default function AccountLayout({ children }: { children: ReactNode }) {
   return (
     <>
       <AccountNav firstName={user?.name} />
-      <section className="bg-brand-bg min-h-[60vh]">
+      <section className="bg-zelanto-mist min-h-[60vh]">
         <div className="container py-8 md:py-10 max-w-5xl">{children}</div>
       </section>
     </>

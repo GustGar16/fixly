@@ -84,35 +84,35 @@ export default function Combobox({
           displayValue={(option: ComboOption | null) => option?.label ?? ""}
           onChange={(event) => setQuery(event.target.value)}
         />
-        <ComboboxButton className="absolute inset-y-0 right-0 flex items-center px-3 text-brand-dark/40 hover:text-brand-primary">
+        <ComboboxButton className="absolute inset-y-0 right-0 flex items-center px-3 text-zelanto-ink/40 hover:text-zelanto-navy">
           <ChevronsUpDown className="h-4 w-4" />
         </ComboboxButton>
       </div>
       <ComboboxOptions
         anchor="bottom start"
-        className="z-50 max-h-64 w-[var(--input-width)] overflow-auto rounded-xl border border-brand-primary/10 bg-white p-1 shadow-soft [--anchor-gap:6px] empty:invisible"
+        className="z-50 max-h-64 w-[var(--input-width)] overflow-auto rounded-xl border border-zelanto-navy/10 bg-white p-1 shadow-soft [--anchor-gap:6px] empty:invisible"
       >
         {filtered.slice(0, MAX_VISIBLE).map((option) => (
           <ComboboxOption
             key={option.value}
             value={option}
-            className="group flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm data-[focus]:bg-brand-primary/5"
+            className="group flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm data-[focus]:bg-zelanto-navy/5"
           >
-            <Check className="invisible h-4 w-4 shrink-0 text-brand-primary group-data-[selected]:visible" />
+            <Check className="invisible h-4 w-4 shrink-0 text-zelanto-navy group-data-[selected]:visible" />
             <span className="flex-1">{option.label}</span>
-            {option.hint && <span className="text-xs text-brand-dark/50">{option.hint}</span>}
+            {option.hint && <span className="text-xs text-zelanto-ink/50">{option.hint}</span>}
           </ComboboxOption>
         ))}
         {showCustom && (
           <ComboboxOption
             value={{ value: typed, label: typed }}
-            className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm text-brand-primary data-[focus]:bg-brand-primary/5"
+            className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm text-zelanto-navy data-[focus]:bg-zelanto-navy/5"
           >
             <Plus className="h-4 w-4" /> Usar “{typed}”
           </ComboboxOption>
         )}
         {filtered.length === 0 && !showCustom && (
-          <div className="px-3 py-2 text-sm text-brand-dark/50">{emptyText}</div>
+          <div className="px-3 py-2 text-sm text-zelanto-ink/50">{emptyText}</div>
         )}
       </ComboboxOptions>
     </HeadlessCombobox>

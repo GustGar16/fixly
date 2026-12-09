@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Mail, MapPin, MessageCircle } from "lucide-react";
 import SectionHeader from "@/components/shared/SectionHeader";
 import Button from "@/components/ui/Button";
+import { PendingMedia, PendingTag } from "@/components/ui/Pending";
 import ContactForm from "@/components/contacto/ContactForm";
 import { getSiteServices } from "@/lib/api/site";
+import { buildCatalog } from "@/lib/catalog";
 import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contacto",
-  description:
-    "Escríbenos por WhatsApp o llena el formulario y te respondemos el mismo día. Servicio en Ciudad de México.",
+  description: "Escríbenos por WhatsApp o llena el formulario. Servicio en Ciudad de México.",
 };
 
 // El catálogo se vuelve a pedir a la API cada minuto.
@@ -20,88 +20,60 @@ export default async function ContactoPage() {
   const services = await getSiteServices();
   return (
     <>
-      <section className="pt-14 md:pt-20 pb-10 bg-brand-bg">
-        <div className="container">
+      <section className="pb-12 pt-16 md:pb-16 md:pt-24">
+        <div className="mx-auto max-w-[1400px] px-5 md:px-10">
           <SectionHeader
+            as="h1"
             eyebrow="Contacto"
-            title="Cuéntanos qué necesitas"
-            description="Respondemos el mismo día. Sin compromiso."
+            title="Cuéntanos qué necesitas."
+            description="Escríbenos por WhatsApp o deja tus datos. Te contestamos con lo que necesitas saber."
           />
         </div>
       </section>
 
-      <section className="section-padding bg-white pt-10 md:pt-14">
-        <div className="container grid gap-12 lg:grid-cols-[1.1fr_0.9fr] items-start">
-          <ContactForm serviceNames={(services ?? []).map((s) => s.name)} />
+      <section className="pb-20 md:pb-28">
+        <div className="mx-auto grid max-w-[1400px] items-start gap-10 px-5 md:px-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
+          <ContactForm serviceNames={(buildCatalog(services) ?? []).map((s) => s.name)} />
 
           <aside className="space-y-6">
-            <div className="rounded-2xl bg-brand-primary text-white p-8">
-              <h3 className="text-xl font-semibold text-white">
-                Contacto directo
-              </h3>
-              <p className="mt-2 text-sm text-white/80">
-                La forma más rápida es por WhatsApp.
-              </p>
-              <Button
-                href={whatsappLink()}
-                variant="whatsapp"
-                className="mt-5 w-full"
-              >
-                <MessageCircle className="h-4 w-4" /> Chatear por WhatsApp
+            <div className="rounded-2xl bg-zelanto-navy p-8 text-white">
+              <h2 className="text-xl font-semibold text-white">Contacto directo</h2>
+              <p className="mt-2 text-sm text-white/75">La forma más rápida es por WhatsApp.</p>
+              <Button href={whatsappLink()} className="mt-6 w-full">
+                <MessageCircle className="h-4 w-4" aria-hidden /> Escribir por WhatsApp
               </Button>
 
-              <ul className="mt-7 space-y-4 text-sm">
+              <ul className="mt-8 space-y-5 text-sm">
                 <li className="flex items-start gap-3">
-                  <Phone className="h-4 w-4 mt-0.5 text-brand-accent" />
+                  <MessageCircle className="mt-0.5 h-4 w-4 text-white/60" aria-hidden />
                   <div>
-                    <div className="text-white/60 text-xs uppercase tracking-wider">
-                      Teléfono
+                    <div className="eyebrow text-[11px] text-white/60">WhatsApp</div>
+                    <div className="mt-1 flex flex-wrap items-center gap-2 text-white">
+                      {site.phone}
+                      {site.phonePending && <PendingTag light>número real</PendingTag>}
                     </div>
-                    <div className="text-white">{site.phone}</div>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <Mail className="h-4 w-4 mt-0.5 text-brand-accent" />
+                  <Mail className="mt-0.5 h-4 w-4 text-white/60" aria-hidden />
                   <div>
-                    <div className="text-white/60 text-xs uppercase tracking-wider">
-                      Email
+                    <div className="eyebrow text-[11px] text-white/60">Correo</div>
+                    <div className="mt-1 text-white">
+                      {site.email ?? <PendingTag light>correo con dominio propio</PendingTag>}
                     </div>
-                    <div className="text-white">{site.email}</div>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <MapPin className="h-4 w-4 mt-0.5 text-brand-accent" />
+                  <MapPin className="mt-0.5 h-4 w-4 text-white/60" aria-hidden />
                   <div>
-                    <div className="text-white/60 text-xs uppercase tracking-wider">
-                      Zona
-                    </div>
-                    <div className="text-white">
-                      Ciudad de México y zona conurbada
-                    </div>
+                    <div className="eyebrow text-[11px] text-white/60">Zona</div>
+                    <div className="mt-1 text-white">{site.city}</div>
                   </div>
                 </li>
               </ul>
             </div>
 
-            <div className="rounded-2xl overflow-hidden border border-brand-primary/10 aspect-[4/3] relative bg-brand-bg">
-              <Image
-                src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=900&q=80"
-                alt="Mapa de la zona de cobertura"
-                priority
-                fill
-                sizes="(min-width: 1024px) 480px, 100vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-primary/80 via-transparent to-transparent" />
-              <div className="absolute bottom-5 left-5 right-5 text-white">
-                <div className="text-xs uppercase tracking-[0.2em] opacity-85">
-                  Zona de cobertura
-                </div>
-                <div className="mt-1 text-lg font-display">
-                  CDMX y zona conurbada
-                </div>
-              </div>
-            </div>
+            <PendingMedia label="Mapa de la zona de cobertura" className="aspect-[4/3]" />
           </aside>
         </div>
       </section>

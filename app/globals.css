@@ -3,11 +3,11 @@
 @tailwind utilities;
 
 :root {
-  --color-primary: #1f3a5f;
-  --color-accent: #4da3ff;
-  --color-dark: #2b2b2b;
-  --color-white: #ffffff;
-  --color-bg: #f8f9fb;
+  --zelanto-navy: #1f3a5f;
+  --zelanto-blue: #4da3ff;
+  --zelanto-gold: #b8924a;
+  --zelanto-ink: #2b2b2b;
+  --zelanto-white: #ffffff;
 }
 
 html {
@@ -15,9 +15,10 @@ html {
 }
 
 body {
-  color: var(--color-dark);
-  background: var(--color-white);
+  color: var(--zelanto-ink);
+  background: var(--zelanto-white);
   font-family: var(--font-sans), system-ui, sans-serif;
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -26,9 +27,29 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-display), serif;
-  color: var(--color-primary);
-  letter-spacing: -0.01em;
+  color: var(--zelanto-navy);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: rgba(77, 163, 255, 0.25);
+  color: var(--zelanto-navy);
+}
+
+/* Sin animaciones para quien las desactivó en su sistema. Framer Motion lo respeta por
+   su lado (MotionConfig reducedMotion="user" en el layout). */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @layer utilities {
@@ -37,6 +58,12 @@ h4 {
   }
 
   .section-padding {
-    @apply py-20 md:py-28;
+    @apply py-20 md:py-32;
+  }
+
+  /* Etiqueta pequeña: mayúsculas con espaciado amplio. El color va aparte (text-*),
+     para que se pueda usar sobre fondo claro u oscuro. */
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.22em];
   }
 }

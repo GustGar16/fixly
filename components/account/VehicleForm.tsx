@@ -113,7 +113,7 @@ export default function VehicleForm({
 
   if (makes.loading || bodyTypes.loading) {
     return (
-      <div className="flex items-center gap-3 py-8 text-sm text-brand-dark/60">
+      <div className="flex items-center gap-3 py-8 text-sm text-zelanto-ink/60">
         <Spinner /> Cargando catálogo…
       </div>
     );
@@ -185,7 +185,7 @@ export default function VehicleForm({
           <button
             type="button"
             onClick={() => setManual(true)}
-            className="text-sm font-medium text-brand-primary hover:underline"
+            className="text-sm font-medium text-zelanto-navy hover:underline"
           >
             No encuentro mi auto, lo escribo yo
           </button>
@@ -225,14 +225,14 @@ export default function VehicleForm({
                     className={cn(
                       "flex flex-col items-start gap-1 rounded-xl border p-3 text-left transition-colors",
                       selected
-                        ? "border-brand-primary bg-brand-primary/5 ring-2 ring-brand-primary/20"
-                        : "border-brand-primary/15 hover:border-brand-primary/40",
+                        ? "border-zelanto-navy bg-zelanto-navy/5 ring-2 ring-zelanto-navy/20"
+                        : "border-zelanto-navy/15 hover:border-zelanto-navy/40",
                     )}
                   >
-                    <Icon className="h-5 w-5 text-brand-primary" strokeWidth={1.75} />
+                    <Icon className="h-5 w-5 text-zelanto-navy" strokeWidth={1.75} />
                     <span className="text-sm font-medium">{type.name}</span>
                     {type.example_models && (
-                      <span className="text-xs text-brand-dark/55">Como {type.example_models}</span>
+                      <span className="text-xs text-zelanto-ink/55">Como {type.example_models}</span>
                     )}
                   </button>
                 );
@@ -243,7 +243,7 @@ export default function VehicleForm({
           <button
             type="button"
             onClick={() => setManual(false)}
-            className="text-sm font-medium text-brand-primary hover:underline"
+            className="text-sm font-medium text-zelanto-navy hover:underline"
           >
             Mejor lo busco en el catálogo
           </button>

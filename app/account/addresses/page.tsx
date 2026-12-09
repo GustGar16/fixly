@@ -58,29 +58,29 @@ export default function MyAddressesPage() {
         </Card>
       )}
       {!addresses.length && !adding && (
-        <p className="text-sm text-brand-dark/60">Aún no registras direcciones. Agrégalas aquí o al agendar.</p>
+        <p className="text-sm text-zelanto-ink/60">Aún no registras direcciones. Agrégalas aquí o al agendar.</p>
       )}
       <div className="space-y-4">
         {addresses.map((address) => (
           <Card key={address.id} className="space-y-3">
             <div className="flex items-start gap-3">
-              <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-brand-primary" />
+              <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-zelanto-navy" />
               <div className="flex-1">
-                <p className="font-semibold text-brand-primary">
+                <p className="font-semibold text-zelanto-navy">
                   {address.alias ?? "Dirección"}
                   {address.is_default && (
-                    <span className="ml-2 rounded-full bg-brand-primary/10 px-2 py-0.5 text-xs font-medium">
+                    <span className="ml-2 rounded-full bg-zelanto-navy/10 px-2 py-0.5 text-xs font-medium">
                       Predeterminada
                     </span>
                   )}
                 </p>
-                <p className="text-sm text-brand-dark/70">{address.one_line}</p>
-                <p className="mt-1 text-xs text-brand-dark/55">
+                <p className="text-sm text-zelanto-ink/70">{address.one_line}</p>
+                <p className="mt-1 text-xs text-zelanto-ink/55">
                   {address.location_type ? LOCATION_LABELS[address.location_type] : "Lugar sin especificar"} · Agua:{" "}
                   {yesNo(address.has_water_access)} · Luz: {yesNo(address.has_power_access)}
                 </p>
                 {address.reference_notes && (
-                  <p className="text-xs text-brand-dark/55">Referencias: {address.reference_notes}</p>
+                  <p className="text-xs text-zelanto-ink/55">Referencias: {address.reference_notes}</p>
                 )}
               </div>
             </div>
@@ -89,7 +89,7 @@ export default function MyAddressesPage() {
                 <button
                   type="button"
                   onClick={() => act(`/addresses/${address.id}/default`, "POST")}
-                  className="font-medium text-brand-primary hover:underline"
+                  className="font-medium text-zelanto-navy hover:underline"
                 >
                   Usar como predeterminada
                 </button>
@@ -104,7 +104,7 @@ export default function MyAddressesPage() {
                   >
                     Sí, eliminar
                   </button>
-                  <button type="button" onClick={() => setConfirmId(null)} className="text-brand-dark/60 hover:underline">
+                  <button type="button" onClick={() => setConfirmId(null)} className="text-zelanto-ink/60 hover:underline">
                     No
                   </button>
                 </span>
@@ -112,7 +112,7 @@ export default function MyAddressesPage() {
                 <button
                   type="button"
                   onClick={() => setConfirmId(address.id)}
-                  className="inline-flex items-center gap-1.5 text-brand-dark/55 hover:text-red-600"
+                  className="inline-flex items-center gap-1.5 text-zelanto-ink/55 hover:text-red-600"
                 >
                   <Trash2 className="h-4 w-4" /> Eliminar
                 </button>

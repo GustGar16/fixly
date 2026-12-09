@@ -6,6 +6,7 @@ import { ArrowLeft, Clock, MapPin, Star, UserRound } from "lucide-react";
 import { api, useApi } from "@/lib/api/client";
 import { ApiError } from "@/lib/api/errors";
 import type { Booking, SchedulingRules } from "@/lib/api/types";
+import { isQuoteOnly, isQuoteVisit } from "@/lib/booking";
 import { EVENT_LABELS, PAYMENT_LABELS, dateTime, duration, money, timeOnly } from "@/lib/format";
 import { toRequestedStart } from "@/lib/schedule";
 import BookingStatusBadge from "@/components/account/BookingStatusBadge";
@@ -56,7 +57,7 @@ export default function BookingDetailPage({
 
   return (
     <div className="space-y-6">
-      <Link href="/account" className="inline-flex items-center gap-2 text-sm font-medium text-brand-primary hover:underline">
+      <Link href="/account" className="inline-flex items-center gap-2 text-sm font-medium text-zelanto-navy hover:underline">
         <ArrowLeft className="h-4 w-4" /> Mis visitas
       </Link>
 
@@ -72,17 +73,17 @@ export default function BookingDetailPage({
           <h2 className="text-2xl font-semibold first-letter:uppercase">{dateTime(start)}</h2>
           <BookingStatusBadge status={booking.status} />
         </div>
-        <div className="grid gap-3 text-sm text-brand-dark/75 sm:grid-cols-2">
+        <div className="grid gap-3 text-sm text-zelanto-ink/75 sm:grid-cols-2">
           <p className="flex items-start gap-2">
-            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-primary" />
+            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-zelanto-navy" />
             <span>
-              <span className="font-medium text-brand-dark">{booking.address.alias ?? "Dirección"}</span>
+              <span className="font-medium text-zelanto-ink">{booking.address.alias ?? "Dirección"}</span>
               <br />
               {booking.address.one_line}
             </span>
           </p>
           <p className="flex items-start gap-2">
-            <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand-primary" />
+            <Clock className="mt-0.5 h-4 w-4 shrink-0 text-zelanto-navy" />
             <span>
               {booking.scheduled_start && booking.scheduled_end
                 ? `De ${timeOnly(booking.scheduled_start)} a ${timeOnly(booking.scheduled_end)}`
@@ -91,16 +92,16 @@ export default function BookingDetailPage({
           </p>
           {booking.provider && (
             <p className="flex items-center gap-2">
-              <UserRound className="h-4 w-4 text-brand-primary" /> Te atiende {booking.provider.name}
+              <UserRound className="h-4 w-4 text-zelanto-navy" /> Te atiende {booking.provider.name}
             </p>
           )}
         </div>
 
         {booking.status === "REQUESTED" && (
-          <p className="text-sm text-brand-dark/65">Estamos revisando la disponibilidad para confirmar tu hora.</p>
+          <p className="text-sm text-zelanto-ink/65">Estamos revisando la disponibilidad para confirmar tu hora.</p>
         )}
         {booking.status === "CANCELLED" && booking.cancellation_reason && (
-          <p className="text-sm text-brand-dark/65">Motivo: {booking.cancellation_reason}</p>
+          <p className="text-sm text-zelanto-ink/65">Motivo: {booking.cancellation_reason}</p>
         )}
       </Card>
 
@@ -108,11 +109,11 @@ export default function BookingDetailPage({
         <Card className="border-orange-200 space-y-4">
           <div>
             <h3 className="text-lg font-semibold">Te proponen otra hora</h3>
-            <p className="mt-1 text-brand-dark/75 first-letter:uppercase">
-              <span className="font-semibold text-brand-primary">{dateTime(booking.proposed_start)}</span> en lugar de
+            <p className="mt-1 text-zelanto-ink/75 first-letter:uppercase">
+              <span className="font-semibold text-zelanto-navy">{dateTime(booking.proposed_start)}</span> en lugar de
               las {timeOnly(booking.requested_start)}.
             </p>
-            {booking.proposal_reason && <p className="mt-1 text-sm text-brand-dark/65">“{booking.proposal_reason}”</p>}
+            {booking.proposal_reason && <p className="mt-1 text-sm text-zelanto-ink/65">“{booking.proposal_reason}”</p>}
           </div>
           {mode !== "reschedule" ? (
             <div className="flex flex-col gap-3 sm:flex-row">
@@ -158,12 +159,12 @@ export default function BookingDetailPage({
 
       <Card>
         <h3 className="text-lg font-semibold mb-3">Servicios</h3>
-        <ul className="divide-y divide-brand-primary/10">
+        <ul className="divide-y divide-zelanto-navy/10">
           {booking.items.map((item) => (
             <li key={item.id} className="flex items-start justify-between gap-3 py-3">
               <div>
                 <p className="font-medium">{item.vehicle?.display_name ?? item.category.brand_name}</p>
-                <p className="text-sm text-brand-dark/60">
+                <p className="text-sm text-zelanto-ink/60">
                   {item.service.name}
                   {item.size_class && ` · ${item.size_class.name}`} · {duration(item.duration_min)}
                 </p>
@@ -173,15 +174,15 @@ export default function BookingDetailPage({
                   </p>
                 )}
               </div>
-              <span className="font-medium">{money(item.gross_price)}</span>
+              <span className="shrink-0 font-medium">{isQuoteVisit(item) ? "Por cotizar" : money(item.gross_price)}</span>
             </li>
           ))}
         </ul>
-        <dl className="mt-3 space-y-2 border-t border-brand-primary/10 pt-3 text-sm">
+        <dl className="mt-3 space-y-2 border-t border-zelanto-navy/10 pt-3 text-sm">
           {Number(booking.discount_amount) > 0 && (
             <>
               <div className="flex justify-between">
-                <dt className="text-brand-dark/65">Subtotal</dt>
+                <dt className="text-zelanto-ink/65">Subtotal</dt>
                 <dd>{money(booking.gross_price)}</dd>
               </div>
               <div className="flex justify-between text-emerald-700">
@@ -190,17 +191,25 @@ export default function BookingDetailPage({
               </div>
             </>
           )}
-          <div className="flex justify-between text-base font-semibold text-brand-primary">
-            <dt>Total</dt>
-            <dd>{money(booking.net_price)}</dd>
-          </div>
-          <div className="flex justify-between text-brand-dark/60">
-            <dt>Pago</dt>
-            <dd>
-              {booking.payment_method ? PAYMENT_LABELS[booking.payment_method] : "En sitio"} ·{" "}
-              {booking.payment_status === "PAID" ? "Pagado" : "Al terminar el servicio"}
-            </dd>
-          </div>
+          {isQuoteOnly(booking) ? (
+            <p className="rounded-lg bg-zelanto-mist p-3 text-zelanto-ink/75">
+              La visita no tiene costo. Vemos el trabajo contigo y después te enviamos la cotización.
+            </p>
+          ) : (
+            <>
+              <div className="flex justify-between text-base font-semibold text-zelanto-navy">
+                <dt>Total</dt>
+                <dd>{money(booking.net_price)}</dd>
+              </div>
+              <div className="flex justify-between text-zelanto-ink/60">
+                <dt>Pago</dt>
+                <dd>
+                  {booking.payment_method ? PAYMENT_LABELS[booking.payment_method] : "En sitio"} ·{" "}
+                  {booking.payment_status === "PAID" ? "Pagado" : "Al terminar el servicio"}
+                </dd>
+              </div>
+            </>
+          )}
         </dl>
       </Card>
 
@@ -210,7 +219,7 @@ export default function BookingDetailPage({
           {booking.rating ? (
             <>
               <Stars value={booking.rating} />
-              {booking.review_text && <p className="text-sm text-brand-dark/70">“{booking.review_text}”</p>}
+              {booking.review_text && <p className="text-sm text-zelanto-ink/70">“{booking.review_text}”</p>}
             </>
           ) : (
             <>
@@ -272,15 +281,15 @@ export default function BookingDetailPage({
       )}
 
       {booking.events && booking.events.length > 0 && (
-        <details className="rounded-2xl border border-brand-primary/10 bg-white p-5">
-          <summary className="cursor-pointer text-sm font-medium text-brand-primary">Historial de la visita</summary>
-          <ol className="mt-4 space-y-3 border-l border-brand-primary/15 pl-4">
+        <details className="rounded-2xl border border-zelanto-navy/10 bg-white p-5">
+          <summary className="cursor-pointer text-sm font-medium text-zelanto-navy">Historial de la visita</summary>
+          <ol className="mt-4 space-y-3 border-l border-zelanto-navy/15 pl-4">
             {booking.events.map((event, index) => (
               <li key={index} className="text-sm">
                 <p className="font-medium">{EVENT_LABELS[event.event_type] ?? event.event_type}</p>
-                <p className="text-brand-dark/55 first-letter:uppercase">{dateTime(event.created_at)}</p>
+                <p className="text-zelanto-ink/55 first-letter:uppercase">{dateTime(event.created_at)}</p>
                 {event.to_start && ["STAFF_PROPOSED", "CLIENT_REJECTED"].includes(event.event_type) && (
-                  <p className="text-brand-dark/65">Hora: {dateTime(event.to_start)}</p>
+                  <p className="text-zelanto-ink/65">Hora: {dateTime(event.to_start)}</p>
                 )}
               </li>
             ))}
@@ -303,7 +312,7 @@ function Stars({ value, onChange }: { value: number; onChange?: (value: number) 
           aria-label={`${n} de 5`}
           className={cn("disabled:cursor-default", onChange && "hover:scale-110 transition-transform")}
         >
-          <Star className={cn("h-7 w-7", n <= value ? "fill-amber-400 text-amber-400" : "text-brand-dark/25")} />
+          <Star className={cn("h-7 w-7", n <= value ? "fill-amber-400 text-amber-400" : "text-zelanto-ink/25")} />
         </button>
       ))}
     </div>

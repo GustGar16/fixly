@@ -17,7 +17,7 @@ export default function LoginPage({ searchParams }: { searchParams: { next?: str
           ¿Aún no tienes cuenta?{" "}
           <Link
             href={`/register?next=${encodeURIComponent(next)}`}
-            className="font-medium text-brand-primary hover:underline"
+            className="font-medium text-zelanto-navy hover:underline"
           >
             Crea una
           </Link>

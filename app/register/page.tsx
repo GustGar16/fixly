@@ -21,7 +21,7 @@ export default function RegisterPage({
           ¿Ya tienes cuenta?{" "}
           <Link
             href={`/login?next=${encodeURIComponent(next)}`}
-            className="font-medium text-brand-primary hover:underline"
+            className="font-medium text-zelanto-navy hover:underline"
           >
             Inicia sesión
           </Link>

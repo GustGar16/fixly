@@ -50,7 +50,7 @@ export const STATUS_INFO: Record<BookingStatus, { label: string; tone: string }>
   },
   CONFIRMED: { label: "Confirmada", tone: "bg-emerald-50 text-emerald-800 border-emerald-200" },
   IN_PROGRESS: { label: "En curso", tone: "bg-sky-50 text-sky-800 border-sky-200" },
-  COMPLETED: { label: "Terminada", tone: "bg-brand-primary/5 text-brand-primary border-brand-primary/15" },
+  COMPLETED: { label: "Terminada", tone: "bg-zelanto-navy/5 text-zelanto-navy border-zelanto-navy/15" },
   CANCELLED: { label: "Cancelada", tone: "bg-gray-50 text-gray-600 border-gray-200" },
 };
 

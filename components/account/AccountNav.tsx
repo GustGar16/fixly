@@ -28,11 +28,11 @@ export default function AccountNav({ firstName }: { firstName?: string }) {
     href === "/account" ? pathname === "/account" || pathname.startsWith("/account/bookings") : pathname.startsWith(href);
 
   return (
-    <div className="border-b border-brand-primary/10 bg-white">
+    <div className="border-b border-zelanto-navy/10 bg-white">
       <div className="container py-6 md:py-8">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-accent">Mi cuenta</p>
+            <p className="eyebrow text-zelanto-navy">Mi cuenta</p>
             <h1 className="mt-2 text-3xl font-semibold">{firstName ? `Hola, ${firstName}` : "Hola"}</h1>
           </div>
           <div className="flex gap-2">
@@ -52,8 +52,8 @@ export default function AccountNav({ firstName }: { firstName?: string }) {
               className={cn(
                 "inline-flex shrink-0 items-center gap-2 border-b-2 px-3 pb-3 text-sm font-medium transition-colors",
                 isActive(href)
-                  ? "border-brand-primary text-brand-primary"
-                  : "border-transparent text-brand-dark/60 hover:text-brand-primary",
+                  ? "border-zelanto-navy text-zelanto-navy"
+                  : "border-transparent text-zelanto-ink/60 hover:text-zelanto-navy",
               )}
             >
               <Icon className="h-4 w-4" /> {label}

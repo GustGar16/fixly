@@ -53,23 +53,23 @@ export default function MyVehiclesPage() {
         </Card>
       )}
       {!vehicles.length && !adding && (
-        <p className="text-sm text-brand-dark/60">Aún no registras autos. Agrégalos aquí o al agendar.</p>
+        <p className="text-sm text-zelanto-ink/60">Aún no registras autos. Agrégalos aquí o al agendar.</p>
       )}
       <div className="grid gap-4 sm:grid-cols-2">
         {vehicles.map((vehicle) => (
           <Card key={vehicle.id} className="flex flex-col gap-3">
             <div className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-primary/8 text-brand-primary">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zelanto-navy/8 text-zelanto-navy">
                 <Car className="h-5 w-5" strokeWidth={1.75} />
               </span>
               <div className="flex-1">
-                <p className="font-semibold text-brand-primary">{vehicle.display_name}</p>
-                {vehicle.nickname && <p className="text-sm text-brand-dark/60">{vehicle.nickname}</p>}
-                <p className="text-sm text-brand-dark/60">
+                <p className="font-semibold text-zelanto-navy">{vehicle.display_name}</p>
+                {vehicle.nickname && <p className="text-sm text-zelanto-ink/60">{vehicle.nickname}</p>}
+                <p className="text-sm text-zelanto-ink/60">
                   {[vehicle.color, vehicle.plate].filter(Boolean).join(" · ") || "Sin color ni placas"}
                 </p>
               </div>
-              <span className="rounded-full bg-brand-accent/15 px-2.5 py-0.5 text-xs font-medium text-brand-primary">
+              <span className="rounded-full bg-zelanto-blue/15 px-2.5 py-0.5 text-xs font-medium text-zelanto-navy">
                 {vehicle.size_class.name}
               </span>
             </div>
@@ -79,7 +79,7 @@ export default function MyVehiclesPage() {
                 <button type="button" onClick={() => remove(vehicle.id)} className="font-medium text-red-600 hover:underline">
                   Sí, eliminar
                 </button>
-                <button type="button" onClick={() => setConfirmId(null)} className="text-brand-dark/60 hover:underline">
+                <button type="button" onClick={() => setConfirmId(null)} className="text-zelanto-ink/60 hover:underline">
                   No
                 </button>
               </div>
@@ -87,7 +87,7 @@ export default function MyVehiclesPage() {
               <button
                 type="button"
                 onClick={() => setConfirmId(vehicle.id)}
-                className="inline-flex items-center gap-1.5 self-start text-sm text-brand-dark/55 hover:text-red-600"
+                className="inline-flex items-center gap-1.5 self-start text-sm text-zelanto-ink/55 hover:text-red-600"
               >
                 <Trash2 className="h-4 w-4" /> Eliminar
               </button>

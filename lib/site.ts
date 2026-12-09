@@ -1,13 +1,15 @@
 export const site = {
-  name: "Fixly",
-  tagline: "Todo lo que tu hogar necesita, en un solo lugar.",
-  subtagline:
-    "Servicios a domicilio con profesionales verificados, precios claros y agenda en línea.",
+  name: "Zelanto",
+  tagline: "Cuidamos tu patrimonio",
+  description:
+    "Servicios para el hogar en Ciudad de México, con un solo contacto. Agenda en línea con Zelanto.",
+  // PENDIENTE: número real de WhatsApp. Mientras tanto se muestra marcado como pendiente.
   phone: "+52 55 0000 0000",
+  phonePending: true,
   whatsappNumber: "525500000000",
-  whatsappMessage:
-    "Hola Fixly, me gustaría solicitar información sobre sus servicios.",
-  email: "contacto@fixly.mx",
+  whatsappMessage: "Hola Zelanto, me gustaría cotizar un servicio.",
+  // PENDIENTE: correo con el dominio propio (aún no hay dominio).
+  email: null as string | null,
   city: "Ciudad de México",
 };
 
@@ -16,9 +18,13 @@ export const whatsappLink = (message?: string) =>
     message ?? site.whatsappMessage,
   )}`;
 
+/**
+ * Navegación mínima. Por ahora el sitio es una sola página (landing): las ligas bajan a
+ * cada sección del inicio. "Contacto" va aparte, destacado, y lleva al formulario.
+ */
 export const navLinks = [
-  { href: "/", label: "Inicio" },
-  { href: "/services", label: "Servicios" },
-  { href: "/about", label: "Nosotros" },
-  { href: "/contact", label: "Contacto" },
+  { href: "/#servicios", label: "Servicios" },
+  { href: "/#nosotros", label: "Nosotros" },
 ];
+
+export const contactLink = { href: "/contact", label: "Contacto" };

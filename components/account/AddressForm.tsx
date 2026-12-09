@@ -152,7 +152,7 @@ export default function AddressForm({
     validate: (v: string) => v.trim().length > 0 || message,
   });
 
-  const autoFilled = cn(inputClass, found && "bg-brand-bg text-brand-dark/70");
+  const autoFilled = cn(inputClass, found && "bg-zelanto-mist text-zelanto-ink/70");
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
@@ -258,8 +258,8 @@ export default function AddressForm({
         <input id="alias" className={inputClass} placeholder="Casa" {...register("alias")} />
       </Field>
 
-      <div className="rounded-xl bg-brand-bg p-4 space-y-5">
-        <p className="text-sm font-medium text-brand-primary">Para que el colaborador llegue preparado</p>
+      <div className="rounded-xl bg-zelanto-mist p-4 space-y-5">
+        <p className="text-sm font-medium text-zelanto-navy">Para que el colaborador llegue preparado</p>
         <Field label="¿Dónde estará el auto?" htmlFor="location_type" optional>
           <select id="location_type" className={inputClass} {...register("location_type")}>
             <option value="">Sin especificar</option>
