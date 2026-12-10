@@ -7,6 +7,7 @@ import { ApiError } from "@/lib/api/errors";
 import { Alert, Field, Spinner, inputClass } from "@/components/ui/form";
 import PasswordInput from "@/components/auth/PasswordInput";
 import Button from "@/components/ui/Button";
+import { LIMITS, check } from "@/lib/validation";
 
 type Values = { email: string; password: string };
 
@@ -39,13 +40,15 @@ export default function LoginForm({ next }: { next: string }) {
           autoComplete="email"
           className={inputClass}
           placeholder="tu@correo.com"
-          {...register("email", { required: "Escribe tu correo" })}
+          maxLength={LIMITS.email}
+          {...register("email", { validate: check.loginEmail })}
         />
       </Field>
       <Field label="Contraseña" htmlFor="password" error={errors.password?.message}>
         <PasswordInput
           id="password"
           autoComplete="current-password"
+          maxLength={LIMITS.password}
           {...register("password", { required: "Escribe tu contraseña" })}
         />
       </Field>

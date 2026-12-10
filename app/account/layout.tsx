@@ -4,8 +4,13 @@ import type { ReactNode } from "react";
 import AccountNav from "@/components/account/AccountNav";
 import { USER_COOKIE } from "@/lib/api/config";
 import type { SessionUser } from "@/lib/api/types";
+import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Mi cuenta" };
+// La plantilla se repite aquí: un título de texto en este layout cortaría la de la raíz
+// para las páginas de la cuenta ("Mis autos" en vez de "Mis autos | Zelanto").
+export const metadata: Metadata = {
+  title: { default: "Mi cuenta", template: `%s | ${site.name}` },
+};
 
 function sessionUser(): SessionUser | null {
   const raw = cookies().get(USER_COOKIE)?.value;

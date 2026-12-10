@@ -35,6 +35,11 @@ export function setSessionCookies(
 ) {
   setAccessCookie(res, tokens);
   res.cookies.set(REFRESH_COOKIE, tokens.refresh_token, { ...base, maxAge: REFRESH_MAX_AGE });
+  setUserCookie(res, user);
+}
+
+/** Nombre y rol para la interfaz. Se reescribe cuando el cliente cambia su perfil. */
+export function setUserCookie(res: NextResponse, user: SessionUser) {
   // La librería de cookies se encarga de codificar el valor.
   res.cookies.set(USER_COOKIE, JSON.stringify(user), {
     ...base,

@@ -4,19 +4,20 @@ import { MapPin, Mail, MessageCircle } from "lucide-react";
 import ArrowLink from "@/components/ui/ArrowLink";
 import Rhombus from "@/components/ui/Rhombus";
 import { PendingTag } from "@/components/ui/Pending";
-import { contactLink, navLinks, site, whatsappLink } from "@/lib/site";
+import { navLinks, site, whatsappLink } from "@/lib/site";
 
 const columns = [
   {
     title: "Zelanto",
-    links: [...navLinks, contactLink],
+    links: navLinks,
   },
   {
     title: "Tu cuenta",
+    // Sin sesión, middleware.ts manda a iniciar sesión y luego regresa.
     links: [
-      { href: "/book", label: "Agendar en línea" },
-      { href: "/account", label: "Mis visitas" },
-      { href: "/login", label: "Iniciar sesión" },
+      { href: "/account", label: "Mi cuenta" },
+      { href: "/account/bookings", label: "Mis visitas" },
+      { href: "/account/profile", label: "Perfil" },
     ],
   },
 ];

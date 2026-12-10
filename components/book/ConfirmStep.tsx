@@ -1,18 +1,19 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { MapPin, Tag } from "lucide-react";
+import { Gift, MapPin, Tag } from "lucide-react";
 import { api } from "@/lib/api/client";
 import { ApiError } from "@/lib/api/errors";
 import type { Address, Booking, PaymentMethod, Quote, SchedulingRules } from "@/lib/api/types";
 import { isQuoteVisit } from "@/lib/booking";
-import { PAYMENT_LABELS, duration, money } from "@/lib/format";
+import { PAYMENT_LABELS, discountLabel, duration, longDate, money } from "@/lib/format";
 import { toRequestedStart } from "@/lib/schedule";
 import TimePicker, { type Slot } from "@/components/book/TimePicker";
 import { StepTitle, type CarSelection } from "@/components/book/steps";
 import { Alert, Card, Field, LoadingBlock, Spinner, inputClass } from "@/components/ui/form";
 import Button from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
+import { LIMITS, check, problem, toCoupon } from "@/lib/validation";
 
 export default function ConfirmStep({
   address,
@@ -39,24 +40,28 @@ export default function ConfirmStep({
   const [couponInput, setCouponInput] = useState("");
   const [coupon, setCoupon] = useState<string | null>(null);
   const [couponError, setCouponError] = useState<string | null>(null);
+  // El cupón por invitar va aplicado de entrada; un descuento por visita (este o un cupón).
+  const [useReward, setUseReward] = useState(true);
   const [applying, setApplying] = useState(false);
   const [slot, setSlot] = useState<Slot | null>(null);
   const [payment, setPayment] = useState<PaymentMethod>("CASH");
   const [notes, setNotes] = useState("");
+  const [notesError, setNotesError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const fetchQuote = useCallback(
-    (couponCode: string | null) =>
+    (couponCode: string | null, withReward: boolean) =>
       api<Quote>("/bookings/quote", {
         method: "POST",
-        body: { items: JSON.parse(itemsKey), coupon_code: couponCode },
+        body: { items: JSON.parse(itemsKey), coupon_code: couponCode, use_reward: withReward && !couponCode },
       }),
     [itemsKey],
   );
 
   useEffect(() => {
-    fetchQuote(null)
+    // Si no tiene cupón por invitar, la API cotiza sin él.
+    fetchQuote(null, true)
       .then(setQuote)
       .catch((err) => setQuoteError(err instanceof ApiError ? err.message : "No se pudo cotizar"));
   }, [fetchQuote]);
@@ -64,11 +69,14 @@ export default function ConfirmStep({
   const applyCoupon = async () => {
     const code = couponInput.trim();
     if (!code) return;
+    const invalid = problem(check.coupon, code);
+    setCouponError(invalid);
+    if (invalid) return;
     setApplying(true);
-    setCouponError(null);
     try {
-      setQuote(await fetchQuote(code));
+      setQuote(await fetchQuote(code, false));
       setCoupon(code);
+      setUseReward(false);
     } catch (err) {
       setCouponError(err instanceof ApiError ? err.message : "No se pudo aplicar el cupón");
     } finally {
@@ -79,7 +87,17 @@ export default function ConfirmStep({
   const removeCoupon = async () => {
     setCoupon(null);
     setCouponInput("");
-    setQuote(await fetchQuote(null));
+    setQuote(await fetchQuote(null, false));
+  };
+
+  const toggleReward = async (next: boolean) => {
+    setUseReward(next);
+    setCouponError(null);
+    try {
+      setQuote(await fetchQuote(null, next));
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : "No se pudo actualizar el total");
+    }
   };
 
   const submit = async () => {
@@ -88,6 +106,9 @@ export default function ConfirmStep({
       setError("Elige el día y la hora de inicio");
       return;
     }
+    const invalidNotes = problem(check.notes, notes);
+    setNotesError(invalidNotes);
+    if (invalidNotes) return;
     setSubmitting(true);
     setError(null);
     try {
@@ -98,14 +119,20 @@ export default function ConfirmStep({
           address_id: address.id,
           requested_start: toRequestedStart(slot.date, slot.time),
           coupon_code: quoteOnly ? null : coupon,
+          use_reward: !quoteOnly && Boolean(quote?.reward),
           payment_method: quoteOnly ? null : payment,
           client_notes: notes.trim() || null,
         },
       });
       onBooked(booking);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "No se pudo agendar");
+      if (err instanceof ApiError && err.fieldErrors.client_notes) setNotesError(err.fieldErrors.client_notes);
+      else setError(err instanceof ApiError ? err.message : "No se pudo agendar");
       setSubmitting(false);
+      // Por si el cupón por invitar venció o se usó en otra visita: el total se actualiza.
+      fetchQuote(coupon, useReward)
+        .then(setQuote)
+        .catch(() => undefined);
     }
   };
 
@@ -166,11 +193,11 @@ export default function ConfirmStep({
             </section>
           )}
 
-          <Field label="Indicaciones para el colaborador" htmlFor="notes" optional>
+          <Field label="Indicaciones para el colaborador" htmlFor="notes" optional error={notesError ?? undefined}>
             <textarea
               id="notes"
               rows={3}
-              maxLength={1000}
+              maxLength={LIMITS.notes}
               className={inputClass}
               placeholder={
                 quoteOnly
@@ -212,8 +239,30 @@ export default function ConfirmStep({
           </ul>
 
           {!quoteOnly && (
-            <div>
-              {coupon ? (
+            <div className="space-y-3">
+              {quote.reward ? (
+                <div className="flex items-center justify-between gap-3 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
+                  <span className="inline-flex items-start gap-2">
+                    <Gift className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+                    <span>
+                      Tu cupón por invitar ({discountLabel(quote.reward)})
+                      {quote.reward.expires_at && (
+                        <span className="block text-xs text-emerald-800/80">
+                          Vence el {longDate(quote.reward.expires_at)}
+                        </span>
+                      )}
+                    </span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => void toggleReward(false)}
+                    aria-label="Quitar el cupón por invitar y guardarlo para otra visita"
+                    className="font-medium hover:underline"
+                  >
+                    Quitar
+                  </button>
+                </div>
+              ) : coupon ? (
                 <div className="flex items-center justify-between rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
                   <span className="inline-flex items-center gap-2">
                     <Tag className="h-4 w-4" /> Cupón {coupon.toUpperCase()}
@@ -223,25 +272,37 @@ export default function ConfirmStep({
                   </button>
                 </div>
               ) : (
-                <Field label="Cupón" htmlFor="coupon" optional error={couponError ?? undefined}>
-                  <div className="flex gap-2">
-                    <input
-                      id="coupon"
-                      className={`${inputClass} uppercase`}
-                      value={couponInput}
-                      onChange={(e) => setCouponInput(e.target.value)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter") {
-                          e.preventDefault();
-                          void applyCoupon();
-                        }
-                      }}
-                    />
-                    <Button type="button" variant="secondary" onClick={applyCoupon} disabled={applying || !couponInput.trim()}>
-                      {applying ? <Spinner className="h-4 w-4" /> : "Aplicar"}
-                    </Button>
-                  </div>
-                </Field>
+                <>
+                  {quote.available_reward && (
+                    <button
+                      type="button"
+                      onClick={() => void toggleReward(true)}
+                      className="inline-flex items-center gap-2 text-sm font-medium text-zelanto-navy underline-offset-2 hover:underline"
+                    >
+                      <Gift className="h-4 w-4" aria-hidden /> Usar tu cupón por invitar ({discountLabel(quote.available_reward)})
+                    </button>
+                  )}
+                  <Field label="Cupón" htmlFor="coupon" optional error={couponError ?? undefined}>
+                    <div className="flex gap-2">
+                      <input
+                        id="coupon"
+                        autoComplete="off"
+                        className={`${inputClass} uppercase`}
+                        value={couponInput}
+                        onChange={(e) => setCouponInput(toCoupon(e.target.value))}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            e.preventDefault();
+                            void applyCoupon();
+                          }
+                        }}
+                      />
+                      <Button type="button" variant="secondary" onClick={applyCoupon} disabled={applying || !couponInput.trim()}>
+                        {applying ? <Spinner className="h-4 w-4" /> : "Aplicar"}
+                      </Button>
+                    </div>
+                  </Field>
+                </>
               )}
             </div>
           )}

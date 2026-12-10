@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import { useState } from "react";
 import { CheckCircle2, Send } from "lucide-react";
 import { site, whatsappLink } from "@/lib/site";
+import { LIMITS, capitalizeName, capitalizedOnBlur, check, filtered, toPhone } from "@/lib/validation";
 
 type FormValues = {
   nombre: string;
@@ -24,12 +25,12 @@ export default function ContactForm({ serviceNames }: { serviceNames: string[] }
   const [sent, setSent] = useState(false);
 
   const onSubmit = (data: FormValues) => {
-    const message = `Hola ${site.name}, soy ${data.nombre}.
+    const message = `Hola ${site.name}, soy ${capitalizeName(data.nombre)}.
 Teléfono: ${data.telefono}
-Email: ${data.email}
+Email: ${data.email.trim().toLowerCase()}
 Servicio: ${data.servicio}
 
-${data.mensaje}`;
+${data.mensaje.trim()}`;
     const url = whatsappLink(message);
     window.open(url, "_blank", "noopener,noreferrer");
     setSent(true);
@@ -55,12 +56,10 @@ ${data.mensaje}`;
             id="nombre"
             type="text"
             autoComplete="name"
+            maxLength={LIMITS.name}
             className={inputBase}
             placeholder="Tu nombre"
-            {...register("nombre", {
-              required: "Por favor indícanos tu nombre",
-              minLength: { value: 2, message: "Nombre muy corto" },
-            })}
+            {...capitalizedOnBlur(register("nombre", { validate: check.personName }))}
           />
           {errors.nombre && (
             <p className="mt-1.5 text-xs text-red-600">{errors.nombre.message}</p>
@@ -74,16 +73,11 @@ ${data.mensaje}`;
           <input
             id="telefono"
             type="tel"
-            autoComplete="tel"
+            autoComplete="tel-national"
+            inputMode="numeric"
             className={inputBase}
-            placeholder="55 0000 0000"
-            {...register("telefono", {
-              required: "Teléfono requerido",
-              pattern: {
-                value: /^[0-9\s+()-]{8,}$/,
-                message: "Teléfono inválido",
-              },
-            })}
+            placeholder="5512345678"
+            {...filtered(register("telefono", { validate: check.phone }), toPhone)}
           />
           {errors.telefono && (
             <p className="mt-1.5 text-xs text-red-600">
@@ -102,15 +96,10 @@ ${data.mensaje}`;
             id="email"
             type="email"
             autoComplete="email"
+            maxLength={LIMITS.email}
             className={inputBase}
             placeholder="tu@correo.com"
-            {...register("email", {
-              required: "Email requerido",
-              pattern: {
-                value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                message: "Email inválido",
-              },
-            })}
+            {...register("email", { validate: check.email })}
           />
           {errors.email && (
             <p className="mt-1.5 text-xs text-red-600">{errors.email.message}</p>
@@ -154,10 +143,8 @@ ${data.mensaje}`;
           rows={5}
           className={inputBase}
           placeholder="Cuéntanos qué necesitas y cuándo te conviene."
-          {...register("mensaje", {
-            required: "Por favor cuéntanos brevemente",
-            minLength: { value: 10, message: "Al menos 10 caracteres" },
-          })}
+          maxLength={LIMITS.contactMessage}
+          {...register("mensaje", { validate: check.contactMessage })}
         />
         {errors.mensaje && (
           <p className="mt-1.5 text-xs text-red-600">{errors.mensaje.message}</p>

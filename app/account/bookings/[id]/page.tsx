@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, Clock, MapPin, Star, UserRound } from "lucide-react";
 import { api, useApi } from "@/lib/api/client";
 import { ApiError } from "@/lib/api/errors";
@@ -14,6 +14,7 @@ import TimePicker, { type Slot } from "@/components/book/TimePicker";
 import { Alert, Card, Field, LoadingBlock, Spinner, inputClass } from "@/components/ui/form";
 import Button from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
+import { LIMITS, check, problem, type Check } from "@/lib/validation";
 
 type Action = "accept" | "reject" | "cancel" | "rate";
 
@@ -33,11 +34,17 @@ export default function BookingDetailPage({
   const [reason, setReason] = useState("");
   const [rating, setRating] = useState(0);
   const [review, setReview] = useState("");
+  // Error del motivo o la reseña (solo hay uno de esos campos a la vista a la vez).
+  const [textError, setTextError] = useState<string | null>(null);
+  useEffect(() => setTextError(null), [mode]);
 
   if (loading) return <LoadingBlock />;
   if (error || !booking) return <Alert tone="error">{error?.message ?? "No encontramos esta visita"}</Alert>;
 
-  const run = async (action: Action, path: string, body?: unknown) => {
+  const run = async (action: Action, path: string, body?: unknown, text?: { value: string; rule: Check }) => {
+    const invalid = text ? problem(text.rule, text.value) : null;
+    setTextError(invalid);
+    if (invalid) return;
     setBusy(action);
     setActionError(null);
     try {
@@ -46,7 +53,9 @@ export default function BookingDetailPage({
       setReason("");
       setSlot(null);
     } catch (err) {
-      setActionError(err instanceof ApiError ? err.message : "No se pudo completar la acción");
+      const fieldError = err instanceof ApiError ? (err.fieldErrors.reason ?? err.fieldErrors.review_text) : undefined;
+      if (fieldError) setTextError(fieldError);
+      else setActionError(err instanceof ApiError ? err.message : "No se pudo completar la acción");
     } finally {
       setBusy(null);
     }
@@ -57,12 +66,12 @@ export default function BookingDetailPage({
 
   return (
     <div className="space-y-6">
-      <Link href="/account" className="inline-flex items-center gap-2 text-sm font-medium text-zelanto-navy hover:underline">
+      <Link href="/account/bookings" className="inline-flex items-center gap-2 text-sm font-medium text-zelanto-navy hover:underline">
         <ArrowLeft className="h-4 w-4" /> Mis visitas
       </Link>
 
       {searchParams.created && booking.status === "REQUESTED" && (
-        <Alert tone="success" title="¡Listo! Recibimos tu solicitud">
+        <Alert tone="success" title="Listo. Recibimos tu solicitud">
           Asignaremos un colaborador y confirmaremos la hora. Si hay un cambio te lo notificaremos para que lo
           confirmes.
         </Alert>
@@ -128,8 +137,14 @@ export default function BookingDetailPage({
             rules.data && (
               <div className="space-y-4">
                 <TimePicker rules={rules.data} durationMin={booking.duration_min} value={slot} onChange={setSlot} />
-                <Field label="¿Algo que debamos saber?" htmlFor="reason" optional>
-                  <input id="reason" className={inputClass} value={reason} onChange={(e) => setReason(e.target.value)} />
+                <Field label="¿Algo que debamos saber?" htmlFor="reason" optional error={textError ?? undefined}>
+                  <input
+                    id="reason"
+                    maxLength={LIMITS.reason}
+                    className={inputClass}
+                    value={reason}
+                    onChange={(e) => setReason(e.target.value)}
+                  />
                 </Field>
                 <div className="flex flex-col gap-3 sm:flex-row">
                   <Button
@@ -137,10 +152,12 @@ export default function BookingDetailPage({
                     disabled={!slot?.time || busy !== null}
                     onClick={() =>
                       slot &&
-                      run("reject", "reject-proposal", {
-                        new_requested_start: toRequestedStart(slot.date, slot.time),
-                        reason: reason.trim() || null,
-                      })
+                      run(
+                        "reject",
+                        "reject-proposal",
+                        { new_requested_start: toRequestedStart(slot.date, slot.time), reason: reason.trim() || null },
+                        { value: reason, rule: check.reason },
+                      )
                     }
                   >
                     {busy === "reject" ? <Spinner className="h-4 w-4 text-white" /> : "Pedir esta hora"}
@@ -226,15 +243,21 @@ export default function BookingDetailPage({
               <Stars value={rating} onChange={setRating} />
               <textarea
                 rows={3}
+                maxLength={LIMITS.review}
+                aria-label="Tu reseña (opcional)"
+                aria-invalid={Boolean(textError)}
                 className={inputClass}
                 placeholder="Cuéntanos (opcional)"
                 value={review}
                 onChange={(e) => setReview(e.target.value)}
               />
+              {textError && <p className="text-xs text-red-600">{textError}</p>}
               <Button
                 type="button"
                 disabled={!rating || busy !== null}
-                onClick={() => run("rate", "rating", { rating, review_text: review.trim() || null })}
+                onClick={() =>
+                  run("rate", "rating", { rating, review_text: review.trim() || null }, { value: review, rule: check.review })
+                }
               >
                 {busy === "rate" ? <Spinner className="h-4 w-4 text-white" /> : "Enviar calificación"}
               </Button>
@@ -249,17 +272,21 @@ export default function BookingDetailPage({
             <Card className="space-y-3">
               <p className="font-medium">¿Seguro que quieres cancelar esta visita?</p>
               <input
+                maxLength={LIMITS.reason}
+                aria-label="Motivo de la cancelación (opcional)"
+                aria-invalid={Boolean(textError)}
                 className={inputClass}
                 placeholder="Motivo (opcional)"
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
               />
+              {textError && <p className="text-xs text-red-600">{textError}</p>}
               <div className="flex flex-col gap-3 sm:flex-row">
                 <Button
                   type="button"
                   className="bg-red-600 hover:bg-red-700"
                   disabled={busy !== null}
-                  onClick={() => run("cancel", "cancel", { reason: reason.trim() || null })}
+                  onClick={() => run("cancel", "cancel", { reason: reason.trim() || null }, { value: reason, rule: check.reason })}
                 >
                   {busy === "cancel" ? <Spinner className="h-4 w-4 text-white" /> : "Sí, cancelar"}
                 </Button>

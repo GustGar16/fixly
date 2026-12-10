@@ -86,3 +86,48 @@ export const LOCATION_LABELS: Record<LocationType, string> = {
   BUILDING_PARKING: "Estacionamiento de edificio o condominio",
   OTHER: "Otro",
 };
+
+/** "miércoles, 23 de diciembre" (sin hora), en hora de CDMX. */
+export function dateOnly(iso: string): string {
+  return new Intl.DateTimeFormat("es-MX", {
+    timeZone: TIMEZONE,
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  }).format(new Date(iso));
+}
+
+/** "12 de noviembre de 2026". */
+export function longDate(iso: string): string {
+  return new Intl.DateTimeFormat("es-MX", {
+    timeZone: TIMEZONE,
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(new Date(iso));
+}
+
+/** Día de hoy en CDMX como "2026-12-09" (el formato de <input type="date">). */
+export function todayInCdmx(offsetDays = 0): string {
+  const date = new Date(Date.now() + offsetDays * 86_400_000);
+  return new Intl.DateTimeFormat("en-CA", { timeZone: TIMEZONE }).format(date);
+}
+
+/** Días completos desde una fecha hasta hoy (0 si es de hoy o futura). */
+export function daysSince(iso: string): number {
+  return Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 86_400_000));
+}
+
+/** "2026-12" → "dic" (y el año corto si se pide: "dic 26"). */
+export function monthShort(month: string, withYear = false): string {
+  const [year, m] = month.split("-").map(Number);
+  const label = new Intl.DateTimeFormat("es-MX", { month: "short", timeZone: "UTC" })
+    .format(new Date(Date.UTC(year, m - 1, 15)))
+    .replace(".", "");
+  return withYear ? `${label} ${String(year).slice(2)}` : label;
+}
+
+/** "10%" o "$50.00": el valor de un cupón por invitar. */
+export function discountLabel(reward: { discount_type: "PERCENT" | "FIXED"; discount_value: string }): string {
+  return reward.discount_type === "PERCENT" ? `${Number(reward.discount_value)}%` : money(reward.discount_value);
+}

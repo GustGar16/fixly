@@ -5,13 +5,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowRight, Menu, UserRound, X } from "lucide-react";
-import { contactLink, navLinks, site } from "@/lib/site";
+import { navLinks, site } from "@/lib/site";
 import { useSessionUser } from "@/lib/api/client";
 import Button from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
 /**
- * Navegación mínima: logo, Servicios, Nosotros, la cuenta y Contacto destacado.
+ * Navegación mínima: logo, ligas a las secciones del inicio (Servicios, Nosotros,
+ * Contacto) y la cuenta destacada: "Mi cuenta" con sesión, "Iniciar sesión" sin ella.
  * En el inicio va transparente sobre la foto del hero y se vuelve sólida al bajar.
  */
 export default function Navbar() {
@@ -89,18 +90,10 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center gap-2">
-            <Link
-              href={account.href}
-              className={cn(
-                "inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-zelanto-blue",
-                overHero ? "text-white/90 hover:bg-white/10" : "text-zelanto-navy hover:bg-zelanto-navy/5",
-              )}
-            >
-              <UserRound className="h-4 w-4" aria-hidden /> {account.label}
-            </Link>
-            <Button href={contactLink.href} className="px-5 py-2.5 md:text-sm">
-              {contactLink.label}
+          <div className="hidden md:flex items-center">
+            <Button href={account.href} className="px-5 py-2.5 md:text-sm">
+              <UserRound className="h-4 w-4" aria-hidden />
+              {account.label}
               <ArrowRight className="h-4 w-4 transition-transform duration-300 ease-calm motion-safe:group-hover:translate-x-0.5" aria-hidden />
             </Button>
           </div>
@@ -136,14 +129,8 @@ export default function Navbar() {
                 </li>
               ))}
             </ul>
-            <Link
-              href={account.href}
-              className="mt-2 flex items-center gap-2 py-3 text-base font-medium text-zelanto-navy"
-            >
+            <Button href={account.href} className="mt-4 w-full">
               <UserRound className="h-4 w-4" aria-hidden /> {account.label}
-            </Link>
-            <Button href={contactLink.href} className="mt-3 w-full">
-              {contactLink.label} <ArrowRight className="h-4 w-4" aria-hidden />
             </Button>
           </nav>
         )}

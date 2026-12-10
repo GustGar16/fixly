@@ -14,6 +14,9 @@ export type User = {
 
 export type SessionUser = { name: string; role: Role };
 
+/** Respuesta paginada (GET /bookings). */
+export type Page<T> = { items: T[]; total: number; page: number; page_size: number };
+
 export type SizeClass = {
   id: string;
   code: "AUTO" | "SUV" | "CAMIONETA_GRANDE" | "PICKUP" | string;
@@ -95,7 +98,7 @@ export type Category = {
   quote_visit_duration_min: number | null;
 };
 
-export type CategoryRef = Pick<Category, "id" | "name" | "brand_name" | "booking_mode">;
+export type CategoryRef = Pick<Category, "id" | "slug" | "name" | "brand_name" | "booking_mode">;
 
 export type Price = {
   id: string;
@@ -153,6 +156,10 @@ export type Quote = {
   net_price: string;
   duration_min: number;
   coupon_code: string | null;
+  /** El cupón por invitar aplicado (se pide con use_reward). */
+  reward: Reward | null;
+  /** El cupón por invitar que se puede usar en esta visita, aunque no se haya pedido. */
+  available_reward: Reward | null;
 };
 
 export type BookingStatus =
@@ -231,4 +238,54 @@ export type PostalCodeInfo = {
   municipality: string;
   city: string | null;
   settlements: { name: string; type: string; zone: string | null }[];
+};
+
+/** Opciones de los filtros de Mis visitas, según las visitas del cliente (GET /bookings/filters). */
+export type FilterOption = { value: string; label: string };
+export type BookingFilterOptions = {
+  categories: FilterOption[]; // value = slug de la rama
+  addresses: FilterOption[];
+  vehicles: FilterOption[];
+};
+
+/** Inicio de la cuenta (GET /bookings/summary). */
+export type BookingSummary = {
+  upcoming: Booking[];
+  upcoming_total: number;
+  pending_proposals: number;
+  to_rate: Booking | null;
+  to_rate_count: number;
+  completed_count: number;
+  spent_this_year: string;
+  saved_total: string;
+  year: number;
+  /** key: slug de la rama, o "mixed" si la visita juntó varias ramas. */
+  series: { key: string; label: string }[];
+  /** Últimos 12 meses, del más antiguo al actual ("2026-12"). */
+  months: { month: string; total: number; counts: Record<string, number> }[];
+  last_by_category: { slug: string; label: string; active: boolean; last_completed_at: string }[];
+  referral_code: string;
+};
+
+/** GET /referrals: quiénes se registraron con mi código (solo nombre corto, fecha y estado). */
+export type ReferralStatus = "REGISTERED" | "FIRST_SERVICE" | "REWARDED";
+
+/** Cupón por invitar: se gana cuando un invitado califica su primer servicio con precio. */
+export type Reward = {
+  discount_type: "PERCENT" | "FIXED";
+  discount_value: string;
+  expires_at: string | null;
+};
+
+export type ReferralSummary = {
+  referral_code: string;
+  /** El código sirve para invitar solo cuando ya terminó un servicio con precio. */
+  code_active: boolean;
+  reward_validity_days: number;
+  /** Cupones vigentes sin usar; el primero es el que vence antes. */
+  rewards: Reward[];
+  total: number;
+  active: number;
+  rewarded: number;
+  items: { name: string; joined_at: string; status: ReferralStatus }[];
 };

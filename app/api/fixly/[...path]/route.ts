@@ -2,10 +2,17 @@
  * Proxy autenticado: /api/fixly/<ruta> -> API /<ruta>, con el access token de la
  * cookie. Si el token venció, lo renueva con el refresh token y reintenta una vez.
  * Si la sesión ya no sirve, borra las cookies y responde 401.
+ * Las respuestas de /auth/me (ver o editar el perfil) actualizan la cookie fixly_user.
  */
 import { NextRequest, NextResponse } from "next/server";
 import { ACCESS_COOKIE, API_URL, REFRESH_COOKIE } from "@/lib/api/config";
-import { clearSessionCookies, refreshAccessToken, setAccessCookie } from "@/lib/api/session";
+import {
+  clearSessionCookies,
+  refreshAccessToken,
+  sessionUserFrom,
+  setAccessCookie,
+  setUserCookie,
+} from "@/lib/api/session";
 
 export const dynamic = "force-dynamic";
 
@@ -60,6 +67,13 @@ async function handler(request: NextRequest, { params }: Context) {
     headers: { "Content-Type": apiRes.headers.get("content-type") ?? "application/json" },
   });
   if (refreshed) setAccessCookie(res, refreshed);
+  if (path === "auth/me" && apiRes.ok && payload) {
+    try {
+      setUserCookie(res, sessionUserFrom(JSON.parse(payload)));
+    } catch {
+      // Respuesta inesperada: la cookie se queda como estaba.
+    }
+  }
   if (refreshFailed || (apiRes.status === 401 && refreshToken)) clearSessionCookies(res);
   return res;
 }

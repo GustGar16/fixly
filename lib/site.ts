@@ -20,11 +20,17 @@ export const whatsappLink = (message?: string) =>
 
 /**
  * Navegación mínima. Por ahora el sitio es una sola página (landing): las ligas bajan a
- * cada sección del inicio. "Contacto" va aparte, destacado, y lleva al formulario.
+ * cada sección del inicio. El botón destacado de la barra es la cuenta del cliente.
  */
 export const navLinks = [
   { href: "/#servicios", label: "Servicios" },
   { href: "/#nosotros", label: "Nosotros" },
+  { href: "/#contacto", label: "Contacto" },
 ];
 
-export const contactLink = { href: "/contact", label: "Contacto" };
+/** Pestañas de la cuenta del cliente. */
+export const accountLinks = [
+  { href: "/account", label: "Inicio" },
+  { href: "/account/bookings", label: "Mis visitas" },
+  { href: "/account/profile", label: "Perfil" },
+];

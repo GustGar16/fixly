@@ -7,6 +7,7 @@ import { ApiError } from "@/lib/api/errors";
 import { Alert, Field, Spinner, inputClass } from "@/components/ui/form";
 import PasswordInput from "@/components/auth/PasswordInput";
 import Button from "@/components/ui/Button";
+import { LIMITS, capitalizedOnBlur, check, filtered, toPhone, toReferral } from "@/lib/validation";
 
 type Values = {
   name: string;
@@ -48,12 +49,10 @@ export default function RegisterForm({ next, referralCode }: { next: string; ref
         <input
           id="name"
           autoComplete="name"
+          maxLength={LIMITS.name}
           className={inputClass}
           placeholder="Tu nombre"
-          {...register("name", {
-            required: "Escribe tu nombre",
-            minLength: { value: 2, message: "Nombre muy corto" },
-          })}
+          {...capitalizedOnBlur(register("name", { validate: check.personName }))}
         />
       </Field>
       <Field label="Correo" htmlFor="email" error={errors.email?.message}>
@@ -61,12 +60,10 @@ export default function RegisterForm({ next, referralCode }: { next: string; ref
           id="email"
           type="email"
           autoComplete="email"
+          maxLength={LIMITS.email}
           className={inputClass}
           placeholder="tu@correo.com"
-          {...register("email", {
-            required: "Escribe tu correo",
-            pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: "Correo inválido" },
-          })}
+          {...register("email", { validate: check.email })}
         />
       </Field>
       <Field
@@ -78,23 +75,18 @@ export default function RegisterForm({ next, referralCode }: { next: string; ref
         <input
           id="phone"
           type="tel"
-          autoComplete="tel"
-          inputMode="tel"
+          autoComplete="tel-national"
+          inputMode="numeric"
           className={inputClass}
-          placeholder="55 1234 5678"
-          {...register("phone", {
-            required: "Escribe tu celular",
-            validate: (value) => {
-              const digits = value.replace(/\D/g, "").replace(/^52(1)?/, "");
-              return digits.length === 10 || "Escribe un celular de 10 dígitos";
-            },
-          })}
+          placeholder="5512345678"
+          {...filtered(register("phone", { validate: check.phone }), toPhone)}
         />
       </Field>
       <Field label="Contraseña" htmlFor="password" error={errors.password?.message} hint="Mínimo 8 caracteres.">
         <PasswordInput
           id="password"
           autoComplete="new-password"
+          maxLength={LIMITS.password}
           {...register("password", {
             required: "Crea una contraseña",
             minLength: { value: 8, message: "Mínimo 8 caracteres" },
@@ -102,12 +94,19 @@ export default function RegisterForm({ next, referralCode }: { next: string; ref
           })}
         />
       </Field>
-      <Field label="Código de invitación" htmlFor="referral" optional error={errors.referral_code_used?.message}>
+      <Field
+        label="Código de invitación"
+        htmlFor="referral"
+        optional
+        error={errors.referral_code_used?.message}
+        hint="Quien te invitó verá tu nombre con la inicial de tu apellido y si ya hiciste tu primer servicio."
+      >
         <input
           id="referral"
+          autoComplete="off"
           className={`${inputClass} uppercase`}
           placeholder="Si alguien te recomendó"
-          {...register("referral_code_used")}
+          {...filtered(register("referral_code_used", { validate: check.referral }), toReferral)}
         />
       </Field>
       <Button type="submit" className="w-full" disabled={isSubmitting}>

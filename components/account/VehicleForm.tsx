@@ -9,6 +9,7 @@ import { Alert, Field, Spinner, inputClass } from "@/components/ui/form";
 import Combobox, { type ComboOption } from "@/components/ui/Combobox";
 import Button from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
+import { LIMITS, check, oneLine, problem, toPlate } from "@/lib/validation";
 
 const BODY_ICONS: Record<string, LucideIcon> = {
   SEDAN: Car,
@@ -72,14 +73,22 @@ export default function VehicleForm({
   const validate = () => {
     const next: Record<string, string> = {};
     if (manual) {
-      if (!makeText.trim()) next.make_text = "Escribe la marca";
-      if (!modelText.trim()) next.model_text = "Escribe el modelo";
+      const make = problem(check.make, makeText);
+      const model = problem(check.model, modelText);
+      if (make) next.make_text = make;
+      if (model) next.model_text = model;
       if (!bodyTypeId) next.body_type_id = "Elige el tipo de auto";
     } else {
       if (!makeId) next.make = "Elige la marca";
       if (!modelId) next.model = "Elige el modelo";
     }
     if (!year) next.year = "Elige el año";
+    const fields = { color: check.color, plate: check.plate, nickname: check.nickname };
+    const values = { color, plate, nickname };
+    for (const key of Object.keys(fields) as (keyof typeof fields)[]) {
+      const message = problem(fields[key], values[key]);
+      if (message) next[key] = message;
+    }
     setErrors(next);
     return Object.keys(next).length === 0;
   };
@@ -91,15 +100,15 @@ export default function VehicleForm({
     setSaving(true);
     const details = {
       year: Number(year),
-      color: color.trim() || null,
+      color: oneLine(color) || null,
       plate: plate.trim() || null,
-      nickname: nickname.trim() || null,
+      nickname: oneLine(nickname) || null,
     };
     try {
       const vehicle = await api<Vehicle>("/vehicles", {
         method: "POST",
         body: manual
-          ? { ...details, make_text: makeText.trim(), model_text: modelText.trim(), body_type_id: bodyTypeId }
+          ? { ...details, make_text: oneLine(makeText), model_text: oneLine(modelText), body_type_id: bodyTypeId }
           : { ...details, vehicle_model_id: modelId },
       });
       onSaved(vehicle);
@@ -194,10 +203,10 @@ export default function VehicleForm({
         <>
           <div className="grid gap-5 sm:grid-cols-3">
             <Field label="Marca" htmlFor="make_text" error={errors.make_text}>
-              <input id="make_text" className={inputClass} value={makeText} onChange={(e) => setMakeText(e.target.value)} />
+              <input id="make_text" maxLength={LIMITS.make} className={inputClass} value={makeText} onChange={(e) => setMakeText(e.target.value)} />
             </Field>
             <Field label="Modelo" htmlFor="model_text" error={errors.model_text}>
-              <input id="model_text" className={inputClass} value={modelText} onChange={(e) => setModelText(e.target.value)} />
+              <input id="model_text" maxLength={LIMITS.model} className={inputClass} value={modelText} onChange={(e) => setModelText(e.target.value)} />
             </Field>
             <Field label="Año" htmlFor="year_manual" error={errors.year}>
               <select id="year_manual" className={inputClass} value={year} onChange={(e) => setYear(e.target.value)}>
@@ -251,14 +260,21 @@ export default function VehicleForm({
       )}
 
       <div className="grid gap-5 sm:grid-cols-3">
-        <Field label="Color" htmlFor="color" optional>
-          <input id="color" className={inputClass} placeholder="Blanco" value={color} onChange={(e) => setColor(e.target.value)} />
+        <Field label="Color" htmlFor="color" optional error={errors.color}>
+          <input id="color" maxLength={LIMITS.color} className={inputClass} placeholder="Blanco" value={color} onChange={(e) => setColor(e.target.value)} />
         </Field>
         <Field label="Placas" htmlFor="plate" optional error={errors.plate}>
-          <input id="plate" className={`${inputClass} uppercase`} maxLength={15} value={plate} onChange={(e) => setPlate(e.target.value)} />
+          <input
+            id="plate"
+            autoComplete="off"
+            className={`${inputClass} uppercase`}
+            placeholder="ABC-123-D"
+            value={plate}
+            onChange={(e) => setPlate(toPlate(e.target.value))}
+          />
         </Field>
-        <Field label="Apodo" htmlFor="nickname" optional hint="Ej. “El de Juan”">
-          <input id="nickname" className={inputClass} value={nickname} onChange={(e) => setNickname(e.target.value)} />
+        <Field label="Apodo" htmlFor="nickname" optional hint="Ej. “El de Juan”" error={errors.nickname}>
+          <input id="nickname" maxLength={LIMITS.nickname} className={inputClass} value={nickname} onChange={(e) => setNickname(e.target.value)} />
         </Field>
       </div>
 
