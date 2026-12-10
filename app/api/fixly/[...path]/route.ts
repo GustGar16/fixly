@@ -16,8 +16,9 @@ import {
 
 export const dynamic = "force-dynamic";
 
-// Las rutas de sesión que devuelven tokens solo se usan desde /api/auth/*.
-const BLOCKED = [/^auth\/(login|register|token|refresh|logout)$/];
+// Las rutas de sesión que devuelven tokens solo se usan desde /api/auth/*. Las del panel
+// (/staff, /admin y su login) no pasan por el sitio: viven en el panel, con su propia sesión.
+const BLOCKED = [/^auth\/(login|register|token|refresh|logout)$/, /^auth\/panel(\/|$)/i, /^(admin|staff)(\/|$)/i];
 
 type Context = { params: { path: string[] } };
 

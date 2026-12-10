@@ -193,6 +193,11 @@ Backend: repo `fixly-back` (FastAPI). Local en `http://localhost:8000`; el front
   saludo cambia sin volver a entrar (`router.refresh()` después de guardar).
 - Un error de validación del usuario no debe responder 401 (con 401 el proxy borra la
   sesión): por eso una contraseña actual incorrecta al cambiarla responde 400.
+- **Decisión (2026-12-09): el panel de colaboradores y administración es otra app**
+  (repo `fixly-panel`, carpeta `../panel`), con su propia sesión (`/auth/panel/login`,
+  cookies `fixly_panel_*`). Este sitio es solo para clientes: su sesión no abre `/staff`
+  ni `/admin` en la API, y su proxy tampoco deja pasar esas rutas (`BLOCKED` en
+  `app/api/fixly/[...path]/route.ts`). No agregues pantallas de colaborador ni de admin aquí.
 - `middleware.ts` protege `/account` y `/book` (redirige a `/login?next=...`).
 - Solo correo y contraseña por ahora. El celular es obligatorio (será la base de la doble
   autenticación). Recuperar contraseña y correos quedan para la siguiente fase.
